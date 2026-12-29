@@ -1,0 +1,256 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /* ============================================================
+       HELPERS — Fonctions utilitaires
+       ============================================================ */
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isFounder() {
+      return isSignedIn()
+        && request.auth.token.email == 'jeandedieuhounwanou229@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    /* Champs protégés : le client ne peut JAMAIS les modifier directement
+       (ils sont gérés côté serveur par le Worker ou Admin SDK) */
+    function protectedFieldsUntouched() {
+      return !request.resource.data.diff(resource.data)
+        .affectedKeys()
+        .hasAny([
+          'uid',
+          'id',
+          'xp',
+          'level',
+          'badges',
+          'skills',
+          'results',
+          'role',
+          'disabled',
+          'cardStatus',
+          'cardExpiresAt',
+          'cardIssuedAt',
+          'cardRenewals',
+          'lastCardRenewalAt',
+          'founderCodeHash',
+          'emailVerified',
+          'createdAt'
+        ]);
+    }
+
+    /* Champs autorisés pour l'utilisateur sur son propre profil */
+    function allowedUserUpdates() {
+      return request.resource.data.diff(resource.data)
+        .affectedKeys()
+        .hasOnly(['public', 'photo', 'num', 'classe', 'birthYear', 'minor']);
+    }
+
+    /* Vérifie qu'un document appartient bien à l'utilisateur connecté */
+    function isOwnDocument() {
+      return isSignedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    /* ============================================================
+       USERS — Profils membres
+       ============================================================ */
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isFounder();
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.email == request.auth.token.email
+        && !('xp' in request.resource.data && request.resource.data.xp != 50)
+        && !('role' in request.resource.data)
+        && !('disabled' in request.resource.data)
+        && !('emailVerified' in request.resource.data && request.resource.data.emailVerified != false);
+      allow update: if (isOwner(uid) && allowedUserUpdates())
+        || isFounder();
+      allow delete: if false; // Suppression via Admin SDK uniquement
+    }
+
+    /* ============================================================
+       PUBLIC PROFILES — Informations publiques autorisées
+       ============================================================ */
+    match /publicProfiles/{uid} {
+      allow read: if true;
+      allow create, update: if isOwner(uid) || isFounder();
+      allow delete: if isFounder();
+    }
+
+    /* ============================================================
+       ADMINS — Droits fondateur
+       Seul le fondateur peut lire/écrire
+       ============================================================ */
+    match /admins/{uid} {
+      allow read: if isOwner(uid) || isFounder();
+      allow create, update: if isOwner(uid) || isFounder();
+      allow delete: if false;
+    }
+
+    /* ============================================================
+       MEMBERSHIP CARDS — Cartes de membre
+       Lecture via Worker uniquement (vérification QR)
+       ============================================================ */
+    match /membershipCards/{cardId} {
+      allow read: if isFounder();
+      allow write: if false; // Serveur uniquement
+    }
+
+    /* ============================================================
+       RENEWALS — Demandes de renouvellement
+       ============================================================ */
+    match /renewals/{id} {
+      allow read: if isSignedIn()
+        && (resource.data.uid == request.auth.uid || isFounder());
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow update, delete: if isFounder();
+    }
+
+    /* ============================================================
+       CARD EVENTS — Historique des cartes
+       ============================================================ */
+    match /cardEvents/{id} {
+      allow read: if isFounder()
+        || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow write: if false; // Serveur uniquement
+    }
+
+    /* ============================================================
+       XP EVENTS — Événements XP (source de vérité)
+       ============================================================ */
+    match /xpEvents/{id} {
+      allow read: if isFounder()
+        || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow write: if false; // Serveur uniquement
+    }
+
+    /* ============================================================
+       PROGRESS — Progression pédagogique
+       ============================================================ */
+    match /progress/{uid} {
+      allow read: if isOwner(uid) || isFounder();
+      allow write: if false; // Serveur uniquement
+    }
+
+    /* ============================================================
+       AI KNOWLEDGE — Contenus validés par le fondateur
+       ============================================================ */
+    match /aiKnowledge/{id} {
+      allow read: if isFounder();
+      allow write: if isFounder();
+    }
+
+    /* ============================================================
+       PUBLISHED DOCS — Épreuves publiées
+       ============================================================ */
+    match /publishedDocs/{id} {
+      allow read: if true;
+      allow write: if isFounder();
+    }
+
+    /* ============================================================
+       RUBRIQUES — Rubriques pédagogiques
+       ============================================================ */
+    match /rubriques/{id} {
+      allow read: if true;
+      allow write: if isFounder();
+    }
+
+    /* ============================================================
+       CONCEPTS — Concepts pédagogiques
+       ============================================================ */
+    match /concepts/{id} {
+      allow read: if isSignedIn();
+      allow write: if isFounder();
+    }
+
+    /* ============================================================
+       CORRIGES — Corrigés types
+       ============================================================ */
+    match /corriges/{id} {
+      allow read: if isSignedIn();
+      allow write: if isFounder();
+    }
+
+    /* ============================================================
+       COFFRE — Documents volumineux fondateur
+       ============================================================ */
+    match /coffre/{id} {
+      allow read: if isFounder()
+        || (isSignedIn() && resource.data.visibility == 'shared');
+      allow write: if isFounder();
+    }
+
+    /* ============================================================
+       USER DOCS — Documents personnels membres
+       ============================================================ */
+    match /userDocs/{id} {
+      allow read: if isSignedIn()
+        && (resource.data.uid == request.auth.uid || isFounder());
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if isSignedIn()
+        && resource.data.uid == request.auth.uid;
+    }
+
+    /* ============================================================
+       QUOTAS — Compteurs quota IA (serveur uniquement)
+       ============================================================ */
+    match /quotas/{id} {
+      allow read: if isFounder();
+      allow write: if false; // Serveur uniquement
+    }
+
+    /* ============================================================
+       AUDIT LOGS — Journal des actions sensibles
+       ============================================================ */
+    match /auditLogs/{id} {
+      allow read: if isFounder();
+      allow write: if false; // Serveur uniquement
+    }
+
+    /* ============================================================
+       SETTINGS — Paramètres généraux
+       ============================================================ */
+    match /settings/{doc} {
+      allow read: if true;
+      allow write: if isFounder();
+    }
+
+    /* ============================================================
+       CONTENT — Annonces, pages
+       ============================================================ */
+    match /content/{id} {
+      allow read: if true;
+      allow write: if isFounder();
+    }
+
+    /* ============================================================
+       FOUNDER — Profil public du fondateur
+       ============================================================ */
+    match /founder/{doc} {
+      allow read: if true;
+      allow write: if isFounder();
+    }
+
+    /* ============================================================
+       FALLBACK — Tout le reste est refusé
+       ============================================================ */
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
