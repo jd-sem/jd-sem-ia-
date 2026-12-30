@@ -6,6 +6,8 @@
 <title>JD SEM MATHS IA — L'intelligence qui ne dort jamais</title>
 <meta name="description" content="JD SEM MATHS IA — Plateforme d'Apprentissage Mathématique Intelligente.">
 <meta name="theme-color" content="#075E54">
+
+<!-- ========== PWA ========== -->
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,9 +15,13 @@
 <meta name="apple-mobile-web-app-title" content="JD SEM">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.85em' font-size='85'%3E%E2%88%9A%3C/text%3E%3C/svg%3E">
+
+<!-- ========== FONTS ========== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+
+<!-- ========== BIBLIOTHÈQUES ========== -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.0/math.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
@@ -24,8 +30,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" defer></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+
 <style>
-/* ============ VARIABLES ============ */
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0}
 :root{
@@ -52,20 +58,18 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--c-or);outline-offset:2px}
 .hidden{display:none !important}
 
-/* Splash (4 secondes) */
+/* SPLASH */
 #splash{position:fixed;inset:0;background:linear-gradient(160deg,#073D2B 0%,#087A45 60%,#075E54 100%);
   color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
   z-index:9999;padding:24px;text-align:center;transition:opacity .6s ease}
 #splash.hide{opacity:0;pointer-events:none}
-.splash-sym{font-size:6rem;font-weight:800;color:var(--c-or);line-height:1;
-  text-shadow:0 4px 12px rgba(0,0,0,.3);animation:spIn .8s ease}
-.splash-title{font-size:1.8rem;font-weight:800;margin-top:16px;letter-spacing:2px;animation:spIn 1s ease}
-.splash-founder{margin-top:8px;font-size:.95rem;opacity:.9;animation:spIn 1.2s ease}
-.splash-country{margin-top:6px;font-size:1rem;color:var(--c-or);font-weight:700;animation:spIn 1.4s ease}
-.splash-motto{margin-top:20px;font-style:italic;font-size:.85rem;opacity:.75;animation:spIn 1.6s ease}
-@keyframes spIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.splash-sym{font-size:6rem;font-weight:800;color:var(--c-or);line-height:1;text-shadow:0 4px 12px rgba(0,0,0,.3)}
+.splash-title{font-size:1.8rem;font-weight:800;margin-top:16px;letter-spacing:2px}
+.splash-founder{margin-top:8px;font-size:.95rem;opacity:.9}
+.splash-country{margin-top:6px;font-size:1rem;color:var(--c-or);font-weight:700}
+.splash-motto{margin-top:20px;font-style:italic;font-size:.85rem;opacity:.75}
 
-/* App shell */
+/* APP SHELL */
 .app{display:flex;flex-direction:column;min-height:100dvh}
 .app-header{position:sticky;top:0;z-index:50;background:var(--v);color:#fff;
   padding:8px 12px;display:flex;align-items:center;gap:8px;box-shadow:var(--sh-2)}
@@ -119,7 +123,7 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 .view.active{display:block;animation:fadeIn var(--t)}
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
-/* Composants */
+/* COMPOSANTS */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
   padding:10px 16px;border-radius:var(--r-md);border:1px solid transparent;
   font-weight:700;font-size:.9rem;transition:background var(--t);min-height:42px;
@@ -218,7 +222,7 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
 .list-item .main strong{display:block;font-size:.9rem}
 .list-item .main small{color:var(--gris);font-size:.75rem}
 
-/* Welcome */
+/* WELCOME */
 .welcome{
   min-height:calc(100dvh - 70px);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -253,7 +257,7 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
 .dash-stat .label{font-size:.7rem;color:var(--gris);text-transform:uppercase;letter-spacing:.5px}
 .dash-stat .value{font-size:1.5rem;font-weight:800;color:var(--v)}
 
-/* Chat */
+/* CHAT */
 .chat-host{display:flex;flex-direction:column;min-height:calc(100dvh - 260px);gap:8px}
 .chat-messages{flex:1;overflow-y:auto;padding:12px;background:var(--surface);
   border-radius:var(--r-lg);border:1px solid var(--bord);display:flex;flex-direction:column;gap:12px}
@@ -262,9 +266,6 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
 .msg.user{align-self:flex-end;background:var(--v);color:#fff;border-bottom-right-radius:4px}
 .msg.assistant{align-self:flex-start;background:var(--surface-2);color:var(--texte);border-bottom-left-radius:4px}
 .msg .meta{display:block;font-size:.68rem;opacity:.65;margin-top:4px}
-.msg .actions{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
-.msg .actions button{font-size:.7rem;padding:3px 9px;border-radius:12px;border:1px solid var(--bord);
-  background:var(--surface);cursor:pointer;color:var(--texte-2)}
 .chat-input-bar{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}
 .chat-input{flex:1;display:flex;gap:6px;min-width:200px}
 .chat-input textarea{flex:1;resize:none;min-height:42px;max-height:160px;padding:10px 12px;
@@ -274,7 +275,22 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
 .suggestions button{padding:6px 12px;border-radius:var(--r-full);border:1px solid var(--bord);
   background:var(--surface);font-size:.78rem;cursor:pointer}
 
-/* Carte de membre — isolée */
+/* CALCULATEUR */
+.calc-display{background:var(--texte);color:#fff;padding:16px;border-radius:var(--r-lg);
+  font-family:var(--font-mono);font-size:1.3rem;text-align:right;min-height:64px;
+  word-break:break-all;display:flex;flex-direction:column;justify-content:center}
+.calc-display small{font-size:.68rem;opacity:.7;font-family:var(--font)}
+.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.calc-keys button{padding:12px;border-radius:var(--r-md);border:1px solid var(--bord);
+  background:var(--surface);font-weight:700;font-size:.95rem;transition:background var(--t)}
+.calc-keys button:hover{background:var(--surface-2)}
+.calc-keys button.op{background:var(--v);color:#fff;border-color:var(--v)}
+.calc-keys button.eq{background:var(--c-or);color:#3b2c00;border-color:var(--c-or)}
+.calc-keys button.wide{grid-column:span 2}
+.calc-history{margin-top:12px;font-size:.8rem;color:var(--gris);max-height:140px;overflow-y:auto}
+.calc-history div{padding:3px 8px;border-bottom:1px solid var(--bord);font-family:var(--font-mono)}
+
+/* CARTE DE MEMBRE */
 #jd-card-preview-host {width:100%;max-width:100%;min-width:0;overflow:hidden;box-sizing:border-box;margin:0 auto}
 #jd-card-preview-host .jd-card-preview {width:100%;max-width:100%;aspect-ratio:3/2;position:relative;overflow:hidden;margin:0 auto;border-radius:20px;box-shadow:0 12px 35px rgba(0,0,0,.2);background:#073D2B}
 #jd-card-preview-host #jd-card-canvas {display:block;width:100%;height:auto;max-width:100%;aspect-ratio:3/2}
@@ -282,14 +298,14 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
 .jd-card-actions button {flex:1 1 140px;min-height:44px;border:0;border-radius:12px;background:#087A45;color:white;font-weight:700;cursor:pointer;font-family:inherit;font-size:.88rem}
 .jd-card-actions button:hover {background:#066a3b}
 
-/* Graphique */
+/* GRAPHIQUE */
 #graphCanvasWrap{background:var(--surface);border-radius:var(--r-lg);border:1px solid var(--bord);overflow:hidden;position:relative}
 #graphCanvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
 .graph-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .graph-controls input{padding:8px 10px;border:1px solid var(--bord);border-radius:var(--r-md);
   font:inherit;font-size:.85rem;font-family:var(--font-mono);flex:1;min-width:120px}
 
-/* Fondateur */
+/* FONDATEUR */
 #fond{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:400;
   display:none;align-items:center;justify-content:center;padding:16px}
 #fond.open{display:flex;animation:fadeIn var(--t)}
@@ -305,7 +321,7 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
 #fond .msg{font-size:.85rem;color:var(--gris);margin-bottom:8px}
 #fond .tab-body{max-height:70dvh;overflow-y:auto;padding-right:4px}
 
-/* Cahier */
+/* CAHIER */
 #cahier{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:500;display:none;
   align-items:center;justify-content:center;padding:12px}
 #cahier.open{display:flex}
@@ -317,7 +333,7 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
 #cahier .head button{background:transparent;border:0;color:#fff;font-weight:700;font-size:.8rem;
   padding:6px 10px;border-radius:var(--r-md)}
 
-/* Footer */
+/* FOOTER */
 .app-footer{background:linear-gradient(160deg,#073D2B 0%,#087A45 100%);color:#fff;
   padding:24px 16px 20px;margin-top:32px;border-top:3px solid var(--c-or)}
 .app-footer .footer-inner{max-width:960px;margin:0 auto;display:grid;gap:20px;
@@ -345,7 +361,7 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
 </head>
 <body>
 
-<!-- SPLASH 4s -->
+<!-- SPLASH 4 SECONDES -->
 <div id="splash">
   <div class="splash-sym">√</div>
   <div class="splash-title">JD SEM MATHS IA</div>
@@ -480,9 +496,7 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
       <div class="auth-wrap">
         <div class="card">
           <h2>Créer mon compte</h2>
-          <p style="font-size:.85rem;color:var(--gris);margin-bottom:16px">
-            Rejoignez la communauté JD SEM MATHS IA 🎓
-          </p>
+          <p style="font-size:.85rem;color:var(--gris);margin-bottom:16px">Rejoignez la communauté JD SEM MATHS IA 🎓</p>
           <form id="formRegister" novalidate>
             <div class="field"><label for="regLastName">Nom</label>
               <input id="regLastName" required autocomplete="family-name">
@@ -506,7 +520,7 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
               <span class="err" id="regLevelErr"></span></div>
             <div class="field"><label for="regBirthYear">Année de naissance</label>
               <input id="regBirthYear" type="number" min="1950" max="2020"></div>
-            <div class="field"><label for="regPhoto">Photo (optionnel — pour la carte)</label>
+            <div class="field"><label for="regPhoto">Photo (optionnel)</label>
               <input id="regPhoto" type="file" accept="image/*">
               <span class="hint">Max 5 Mo. Recadrée en 240×240.</span></div>
             <div class="field"><label for="regPwd">Mot de passe</label>
@@ -522,21 +536,17 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
             <label class="checkbox"><input type="checkbox" id="regPublic">
               <span>Rendre mon profil visible dans l'annuaire public (facultatif)</span></label>
             <label class="checkbox"><input type="checkbox" id="regConsent" required>
-              <span>J'accepte la <a href="#/p-privacy" target="_blank">politique de confidentialité</a>.
-              Pour les mineurs, le consentement du tuteur est requis.</span></label>
+              <span>J'accepte la <a href="#/p-privacy" target="_blank">politique de confidentialité</a>.</span></label>
             <div id="regMsg" class="notice" style="display:none"></div>
             <button class="btn btn-primary btn-block" type="submit" id="registerBtn">
               <span class="btn-label">Créer mon compte</span>
             </button>
           </form>
-          <p style="text-align:center;margin-top:16px;font-size:.85rem;color:var(--gris)">
-            Déjà inscrit ? <a href="#/login" style="font-weight:700">Se connecter</a>
-          </p>
         </div>
       </div>
     </section>
 
-    <!-- REGISTER SUCCESS (avec vérification email) -->
+    <!-- REGISTER SUCCESS -->
     <section class="view" data-view="registerSuccess">
       <div class="auth-wrap">
         <div class="card" style="text-align:center">
@@ -553,9 +563,6 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
             3. Cliquez sur le lien de vérification.<br>
             4. Revenez ici et connectez-vous.
           </div>
-          <p style="font-size:.82rem;color:var(--gris)">
-            Vous n'avez pas reçu l'e-mail ?
-          </p>
           <button class="btn btn-accent btn-block" id="resendVerifyBtn2" style="margin-bottom:8px">
             📧 Renvoyer l'e-mail de vérification
           </button>
@@ -564,7 +571,7 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
       </div>
     </section>
 
-    <!-- FORGOT PASSWORD (membre) -->
+    <!-- FORGOT -->
     <section class="view" data-view="forgot">
       <div class="auth-wrap">
         <div class="card">
@@ -573,10 +580,8 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
             Entrez votre adresse Gmail pour recevoir un lien de réinitialisation sécurisé.
           </p>
           <form id="formForgot" novalidate>
-            <div class="field">
-              <label for="forgotEmail">Adresse e-mail du compte</label>
-              <input id="forgotEmail" type="email" required>
-            </div>
+            <div class="field"><label for="forgotEmail">Adresse e-mail du compte</label>
+              <input id="forgotEmail" type="email" required></div>
             <div id="forgotMsg" class="notice" style="display:none"></div>
             <button class="btn btn-primary btn-block" type="submit" id="forgotBtn">
               <span class="btn-label">Envoyer le lien de réinitialisation</span>
@@ -611,10 +616,7 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
 
     <!-- CHAT -->
     <section class="view" data-view="p-ia">
-      <h2>Conversation Maths — laboratoire scientifique</h2>
-      <div class="notice notice-info">
-        <strong>Mode démo :</strong> réponses scriptées + calculs math.js + figures SVG + courbes réelles.
-      </div>
+      <h2>Conversation Maths</h2>
       <div class="suggestions" id="suggestions">
         <button data-sug="Explique le théorème de Pythagore">Pythagore</button>
         <button data-sug="Trace la courbe de f(x) = x^2 - 3x + 2">Courbe x²−3x+2</button>
@@ -634,7 +636,7 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
     <!-- CONCEPTS -->
     <section class="view" data-view="p-concepts">
       <h2>Concepts</h2>
-      <div id="conceptsList" class="features"></div>
+      <div id="conceptsList"></div>
     </section>
 
     <!-- CALCULATEUR -->
@@ -665,9 +667,9 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
     <section class="view" data-view="p-graph">
       <h2>Courbes de fonctions</h2>
       <div class="graph-controls">
-        <input id="g1" placeholder="g1(x) = ex : x^2" value="x^2">
-        <input id="g2" placeholder="g2(x) = ex : sin(x)" value="sin(x)">
-        <input id="g3" placeholder="g3(x) = ex : 1/x" value="1/x">
+        <input id="g1" placeholder="g1(x)" value="x^2">
+        <input id="g2" placeholder="g2(x)" value="sin(x)">
+        <input id="g3" placeholder="g3(x)" value="1/x">
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
         <button class="btn btn-primary btn-sm" id="btnGraphDraw">Tracer</button>
@@ -692,40 +694,16 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
     <section class="view" data-view="p-epreuves">
       <h2>Épreuves</h2>
       <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">Documents publiés</h3>
-          <span class="badge" id="epreuvesCount">0</span>
-        </div>
-        <div class="field">
-          <label for="epreuvesFilter">Filtrer par classe</label>
-          <select id="epreuvesFilter">
-            <option value="">Toutes</option>
-            <option>CI</option><option>CE</option><option>CM</option>
-            <option>6e</option><option>5e</option><option>4e</option><option>3e</option>
-            <option>2nde</option><option>1ère</option><option>Tle</option><option>Université</option>
-          </select>
-        </div>
+        <div class="card-header"><h3 class="card-title">Documents publiés</h3><span class="badge" id="epreuvesCount">0</span></div>
         <div id="epreuvesList"></div>
       </div>
     </section>
 
     <!-- RUBRIQUES -->
     <section class="view" data-view="p-rub">
-      <h2>Rubriques pédagogiques</h2>
+      <h2>Rubriques</h2>
       <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">Cours & ressources</h3>
-          <span class="badge" id="rubCount">0</span>
-        </div>
-        <div class="field">
-          <label for="rubFilter">Filtrer par classe</label>
-          <select id="rubFilter">
-            <option value="">Toutes</option>
-            <option>CI</option><option>CE</option><option>CM</option>
-            <option>6e</option><option>5e</option><option>4e</option><option>3e</option>
-            <option>2nde</option><option>1ère</option><option>Tle</option><option>Université</option>
-          </select>
-        </div>
+        <div class="card-header"><h3 class="card-title">Cours & ressources</h3><span class="badge" id="rubCount">0</span></div>
         <div id="rubList"></div>
       </div>
     </section>
@@ -734,14 +712,12 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
     <section class="view" data-view="p-docs">
       <h2>Mes Documents</h2>
       <div class="card">
-        <div class="card-header"><h3 class="card-title">Bibliothèque documentaire</h3></div>
-        <div class="field">
-          <label for="docFile">Ajouter un document (PDF, image, Word, TXT — max 30 Mo)</label>
-          <input id="docFile" type="file" accept=".pdf,.txt,.md,.doc,.docx,image/*">
-        </div>
+        <div class="card-header"><h3 class="card-title">Bibliothèque</h3></div>
+        <div class="field"><label for="docFile">Ajouter un document</label>
+          <input id="docFile" type="file" accept=".pdf,.txt,.md,.doc,.docx,image/*"></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <button class="btn btn-primary btn-sm" id="docRead">📖 Lire et extraire</button>
-          <button class="btn btn-ghost btn-sm" id="docOcr">🔍 OCR (image)</button>
+          <button class="btn btn-primary btn-sm" id="docRead">📖 Lire</button>
+          <button class="btn btn-ghost btn-sm" id="docOcr">🔍 OCR</button>
           <button class="btn btn-ghost btn-sm" id="docRefresh">Actualiser</button>
         </div>
         <div id="docList" style="margin-top:12px"></div>
@@ -752,10 +728,8 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
     <section class="view" data-view="p-hist">
       <h2>Historique</h2>
       <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">Activité</h3>
-          <button class="btn btn-ghost btn-sm" id="histClear">Effacer</button>
-        </div>
+        <div class="card-header"><h3 class="card-title">Activité</h3>
+          <button class="btn btn-ghost btn-sm" id="histClear">Effacer</button></div>
         <div id="histList"></div>
       </div>
     </section>
@@ -769,23 +743,19 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
     <!-- ANNUAIRE -->
     <section class="view" data-view="p-directory">
       <h2>Annuaire public JD SEM</h2>
-      <div class="notice notice-info">Seuls les membres publics apparaissent.</div>
       <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">Membres publics</h3>
-          <button class="btn btn-ghost btn-sm" id="dirRefresh">Actualiser</button>
-        </div>
+        <div class="card-header"><h3 class="card-title">Membres publics</h3>
+          <button class="btn btn-ghost btn-sm" id="dirRefresh">Actualiser</button></div>
         <div id="dirList"></div>
       </div>
     </section>
 
-    <!-- CARTE DE MEMBRE -->
+    <!-- CARTE -->
     <section class="view" data-view="p-carte">
       <h2>Ma carte de membre</h2>
       <div id="jd-card-preview-host" class="jd-card-preview-host">
         <div class="jd-card-preview">
-          <canvas id="jd-card-canvas" width="1536" height="1024"
-                  aria-label="Carte officielle JD SEM MATHS IA"></canvas>
+          <canvas id="jd-card-canvas" width="1536" height="1024" aria-label="Carte officielle JD SEM MATHS IA"></canvas>
         </div>
       </div>
       <div class="jd-card-actions">
@@ -870,7 +840,7 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
     </div>
   </footer>
 
-  <!-- ESPACE FONDATEUR -->
+  <!-- FONDATEUR -->
   <div id="fond">
     <div class="fond-inner">
       <div class="fond-head">
@@ -903,7 +873,6 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
             </button>
           </div>
 
-          <!-- BLOC RÉCUPÉRATION FONDATEUR (PARTIE C) -->
           <div class="bloc" id="blocR" style="display:none">
             <div class="notice notice-info">
               <strong>Récupération du code fondateur</strong><br>
@@ -913,56 +882,28 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
                 3. Revenez ici pour définir votre nouveau code secret.
               </span>
             </div>
-
             <div class="field"><label for="fondResetEmail">Gmail du fondateur</label>
               <input id="fondResetEmail" type="email" value="jeandedieuhounwanou229@gmail.com"></div>
-
             <div id="fondResetStep1">
-              <button class="btn btn-primary btn-block" id="btnMailSend">
-                📧 Envoyer le lien de réinitialisation
-              </button>
+              <button class="btn btn-primary btn-block" id="btnMailSend">📧 Envoyer le lien</button>
             </div>
-
             <div id="fondResetStep2" style="display:none;margin-top:12px">
               <div class="notice notice-success">
-                ✅ Lien envoyé à votre Gmail. Cliquez sur le lien, définissez un mot de passe temporaire,
-                puis revenez ici.
+                ✅ Lien envoyé. Cliquez, définissez un mot de passe temporaire, puis revenez ici.
               </div>
-
-              <div class="field">
-                <label for="fondResetTmpPwd">Mot de passe temporaire (défini sur Firebase)</label>
-                <div class="pwd-wrap">
-                  <input id="fondResetTmpPwd" type="password" autocomplete="off">
-                  <button type="button" class="pwd-toggle" data-toggle="fondResetTmpPwd">👁️</button>
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="fondResetNewCode">Nouveau code secret (6 car. min)</label>
-                <div class="pwd-wrap">
-                  <input id="fondResetNewCode" type="password" minlength="6">
-                  <button type="button" class="pwd-toggle" data-toggle="fondResetNewCode">👁️</button>
-                </div>
-              </div>
-
-              <div class="field">
-                <label for="fondResetNewCode2">Confirmation du nouveau code</label>
-                <div class="pwd-wrap">
-                  <input id="fondResetNewCode2" type="password" minlength="6">
-                  <button type="button" class="pwd-toggle" data-toggle="fondResetNewCode2">👁️</button>
-                </div>
-              </div>
-
+              <div class="field"><label for="fondResetTmpPwd">Mot de passe temporaire</label>
+                <div class="pwd-wrap"><input id="fondResetTmpPwd" type="password" autocomplete="off">
+                <button type="button" class="pwd-toggle" data-toggle="fondResetTmpPwd">👁️</button></div></div>
+              <div class="field"><label for="fondResetNewCode">Nouveau code secret (6 car. min)</label>
+                <div class="pwd-wrap"><input id="fondResetNewCode" type="password" minlength="6">
+                <button type="button" class="pwd-toggle" data-toggle="fondResetNewCode">👁️</button></div></div>
+              <div class="field"><label for="fondResetNewCode2">Confirmation du nouveau code</label>
+                <div class="pwd-wrap"><input id="fondResetNewCode2" type="password" minlength="6">
+                <button type="button" class="pwd-toggle" data-toggle="fondResetNewCode2">👁️</button></div></div>
               <div id="fondResetMsg" class="notice" style="display:none"></div>
-
-              <button class="btn btn-accent btn-block" id="btnMailReset">
-                🔐 Définir mon nouveau code secret
-              </button>
+              <button class="btn btn-accent btn-block" id="btnMailReset">🔐 Définir mon nouveau code</button>
             </div>
-
-            <button class="btn btn-ghost btn-block btn-sm" id="btnMailCancel" style="margin-top:8px">
-              Annuler
-            </button>
+            <button class="btn btn-ghost btn-block btn-sm" id="btnMailCancel" style="margin-top:8px">Annuler</button>
           </div>
         </div>
 
@@ -985,31 +926,19 @@ th{font-weight:700;color:var(--texte-2);font-size:.7rem;text-transform:uppercase
   </div>
 </div>
 
-<!-- ============================================================
-     FIREBASE SDK (ES Modules) — v10.12.5
-     ============================================================ -->
+<!-- FIREBASE SDK -->
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged,
-  sendEmailVerification,
-  sendPasswordResetEmail,
-  updatePassword,
-  reload
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  signOut, onAuthStateChanged, sendEmailVerification, sendPasswordResetEmail,
+  updatePassword, reload
 } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
 import {
-  getFirestore,
-  doc, setDoc, getDoc, updateDoc, deleteDoc,
+  getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc,
   collection, addDoc, query, where, getDocs, serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
 
-/* ============================================================
-   CONFIGURATION FIREBASE EXISTANTE
-   ============================================================ */
 const FB_CONFIG = {
   apiKey: "AIzaSyCUzGuiZTAfxdfFr27LoYT-8hdjMM1erc4",
   authDomain: "jd-sem-maths.firebaseapp.com",
@@ -1023,54 +952,36 @@ const app = initializeApp(FB_CONFIG);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-/* Exposer les modules au script principal */
 window.__FB__ = {
   app, auth, db,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged,
-  sendEmailVerification,
-  sendPasswordResetEmail,
-  updatePassword,
-  reload,
+  createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  signOut, onAuthStateChanged, sendEmailVerification, sendPasswordResetEmail,
+  updatePassword, reload,
   doc, setDoc, getDoc, updateDoc, deleteDoc,
   collection, addDoc, query, where, getDocs, serverTimestamp
 };
 
-/* Événement prêt */
 window.dispatchEvent(new Event('firebase-ready'));
 </script>
 
-<!-- ============================================================
-     SCRIPT PRINCIPAL
-     ============================================================ -->
+<!-- SCRIPT PRINCIPAL -->
 <script>
 (function(){
 "use strict";
 
-/* ============ ATTENTE FIREBASE ============ */
 let FB = null;
-function waitForFB(){
+let fbReady = false;
+async function waitForFB(){
   return new Promise(resolve => {
-    if(window.__FB__){ FB = window.__FB__; resolve(FB); return; }
-    window.addEventListener('firebase-ready', () => { FB = window.__FB__; resolve(FB); }, { once: true });
-    setTimeout(() => {
-      if(!FB && window.__FB__){ FB = window.__FB__; resolve(FB); }
-    }, 2000);
+    if(window.__FB__){ FB = window.__FB__; fbReady = true; resolve(FB); return; }
+    window.addEventListener('firebase-ready', () => { FB = window.__FB__; fbReady = true; resolve(FB); }, { once: true });
+    setTimeout(() => { if(!FB && window.__FB__){ FB = window.__FB__; fbReady = true; resolve(FB); } }, 2500);
   });
 }
 
-/* ============ CONFIG ============ */
-const JD_WORKER_URL = "https://jd-sem-maths.jeandedieuhounwanou229.workers.dev/";
-const JD_SEM_ICONS = {
-  android192: "./icons/icon-192.png",
-  android512: "./icons/icon-512.png",
-  androidMaskable: "./icons/icon-maskable-512.png",
-  apple: "./icons/icon-192.png"
-};
+/* ========== CONFIG ========== */
 const CONFIG = {
-  APP_VERSION: '2.3.0',
+  APP_VERSION: '2.4.0',
   FOUNDER_EMAIL: 'jeandedieuhounwanou229@gmail.com',
   SUPPORT_PHONE: '+229 01 28 23 06 33',
   SUPPORT_PHONE_TEL: '+2290128230633',
@@ -1085,32 +996,29 @@ const CONFIG = {
   MAX_DOC_MB: 30,
   MAX_LOGIN_ATTEMPTS: 5,
   LOCK_MINUTES: 5,
-  EMAIL_RESEND_COOLDOWN_MS: 60000,
-  AUTOSAVE_MS: 30000
+  EMAIL_RESEND_COOLDOWN_MS: 60000
 };
 const JD_CARD_WIDTH = 1536;
 const JD_CARD_HEIGHT = 1024;
-const JD_CARD_RATIO = 3 / 2;
 
 const JD_LOGO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#075E54"/><text x="32" y="42" font-family="system-ui,sans-serif" font-size="26" font-weight="800" fill="#fff" text-anchor="middle">√</text></svg>';
 const JD_LOGO_SRC = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(JD_LOGO_SVG);
 
-/* ============ STORAGE ============ */
+/* ========== STORAGE ========== */
 const DB = {
   get(k, d){ try { return JSON.parse(localStorage.getItem('jdsem:'+k)) ?? d; } catch { return d; } },
   set(k, v){ try { localStorage.setItem('jdsem:'+k, JSON.stringify(v)); return true; } catch { return false; } },
   del(k){ try { localStorage.removeItem('jdsem:'+k); } catch {} }
 };
 
-/* ============ ÉTAT ============ */
-let user = null;                // Profil utilisateur (Firestore + local)
-let firebaseUser = null;        // Objet Firebase Auth
-let unlocked = false;           // Espace fondateur déverrouillé
+/* ========== ÉTAT ========== */
+let user = null;
+let firebaseUser = null;
+let unlocked = false;
 let online = navigator.onLine;
 let currentExTab = 'practice';
-let fbReady = false;
 
-/* ============ UTILS ============ */
+/* ========== UTILS ========== */
 const $ = id => document.getElementById(id);
 const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
 function toast(msg, kind=''){
@@ -1123,19 +1031,16 @@ function toast(msg, kind=''){
 function nowISO(){ return new Date().toISOString(); }
 function esc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function isMinor(birthYear){ return birthYear && (new Date().getFullYear() - birthYear) < 18; }
-
 function withLoading(btn, fn){
   if(!btn) return fn();
   if(btn.classList.contains('loading')) return;
   const orig = btn.innerHTML;
   btn.classList.add('loading'); btn.disabled = true;
-  btn.innerHTML = '<span class="btn-spinner"></span><span class="btn-label">' +
-    (btn.querySelector('.btn-label')?.textContent || 'Patientez…') + '</span>';
+  btn.innerHTML = '<span class="btn-spinner"></span><span class="btn-label">Patientez…</span>';
   return Promise.resolve().then(fn).finally(() => {
     btn.classList.remove('loading'); btn.disabled = false; btn.innerHTML = orig;
   });
 }
-
 function showMsg(el, text, kind){
   if(!el) return;
   el.style.display = 'block';
@@ -1144,7 +1049,6 @@ function showMsg(el, text, kind){
 }
 function hideMsg(el){ if(el) el.style.display = 'none'; }
 
-/* ============ KDF / HASH ============ */
 function kdf(str, salt, iter){
   let h = 0; const s = str + salt;
   for(let k=0;k<iter;k++){ for(let i=0;i<s.length;i++) h = ((h<<5) - h + s.charCodeAt(i) + k) | 0; }
@@ -1161,21 +1065,15 @@ function pwdScore(p){
 function pwdValid(p){
   return p.length>=8 && /[A-Z]/.test(p) && /[a-z]/.test(p) && /\d/.test(p) && /[^A-Za-z0-9]/.test(p);
 }
-
-/* ============ ID MEMBRE ============ */
 async function jdNextId(){
-  /* Génère JD-000001, JD-000002… en se basant sur Firestore */
-  if(!FB || !fbReady) {
-    /* Fallback local */
+  if(!FB || !fbReady){
     const inscrits = DB.get('inscrits', []);
     const nums = inscrits.map(x => Number(String(x.id || '').replace(/\D/g,'')) || 0);
     const max = nums.length ? Math.max(...nums, 0) : 0;
     return 'JD-' + String(max + 1).padStart(6, '0');
   }
   try {
-    /* Compter les membres existants */
-    const q = query(collection(FB.db, 'users'));
-    const snap = await FB.getDocs(q);
+    const snap = await FB.getDocs(FB.query(FB.collection(FB.db, 'users')));
     let max = 0;
     snap.forEach(d => {
       const id = d.data().id || '';
@@ -1184,16 +1082,13 @@ async function jdNextId(){
     });
     return 'JD-' + String(max + 1).padStart(6, '0');
   } catch (e) {
-    console.warn('[JDSEM] jdNextId fallback local :', e);
     const inscrits = DB.get('inscrits', []);
     const nums = inscrits.map(x => Number(String(x.id || '').replace(/\D/g,'')) || 0);
     const max = nums.length ? Math.max(...nums, 0) : 0;
     return 'JD-' + String(max + 1).padStart(6, '0');
   }
 }
-
-/* ============ EXPIRATION CARTE ============ */
-function jdAddYear(dateOrTs){ const d = new Date(dateOrTs); d.setFullYear(d.getFullYear() + 1); return d.toISOString(); }
+function jdAddYear(d){ const x = new Date(d); x.setFullYear(x.getFullYear() + 1); return x.toISOString(); }
 function jdExpiry(u){ return u.cardExpiresAt || jdAddYear(u.createdAt || Date.now()); }
 function jdCardStatus(u){
   const exp = jdExpiry(u);
@@ -1204,8 +1099,6 @@ function fmtDate(iso){
   try { return new Date(iso).toLocaleDateString('fr-FR', { day:'2-digit', month:'2-digit', year:'numeric' }); }
   catch { return '—'; }
 }
-
-/* ============ IMAGE ============ */
 function loadImg(src){
   return new Promise((resolve, reject) => {
     if(!src){ reject(new Error('Source vide')); return; }
@@ -1218,9 +1111,8 @@ function loadImg(src){
 }
 const jdImage = async file => {
   if(!file) return '';
-  if(!file.type.startsWith('image/')) throw new Error('Choisis un fichier image.');
-  if(file.size > CONFIG.MAX_PHOTO_MB * 1024 * 1024)
-    throw new Error('La photo doit faire ' + CONFIG.MAX_PHOTO_MB + ' Mo maximum.');
+  if(!file.type.startsWith('image/')) throw new Error('Fichier image requis.');
+  if(file.size > CONFIG.MAX_PHOTO_MB * 1024 * 1024) throw new Error('Photo max ' + CONFIG.MAX_PHOTO_MB + ' Mo.');
   return new Promise((resolve, reject) => {
     const r = new FileReader();
     r.onload = e => {
@@ -1242,9 +1134,7 @@ const jdImage = async file => {
   });
 };
 
-/* ============================================================
-   ROUTEUR
-   ============================================================ */
+/* ========== ROUTEUR ========== */
 const VIEWS = ['welcome','login','register','registerSuccess','forgot','dashboard',
                'p-ia','p-concepts','p-cal','p-graph','p-exercises','p-epreuves','p-rub',
                'p-docs','p-hist','p-profile','p-directory','p-carte','p-verify','p-privacy','p-about'];
@@ -1275,17 +1165,14 @@ function render(){
   if(v === 'p-hist') renderHist();
   if(v === 'p-directory') renderDirectory();
   if(v === 'p-ia') renderChat();
-  if(v === 'p-verify') renderVerify();
   if(v === 'p-graph') drawGraph();
-  if(v === 'p-about') renderAbout();
+  if(v === 'p-about') { const e = $('appVersion'); if(e) e.textContent = CONFIG.APP_VERSION; }
   updateDrawer();
   updateHeader();
 }
 window.addEventListener('hashchange', render);
 
-/* ============================================================
-   DRAWER / HEADER
-   ============================================================ */
+/* ========== DRAWER ========== */
 function openDrawer(){ $('drawer').classList.add('open'); $('drawerBackdrop').classList.add('open'); $('drawer').setAttribute('aria-hidden','false'); }
 function closeDrawer(){ $('drawer').classList.remove('open'); $('drawerBackdrop').classList.remove('open'); $('drawer').setAttribute('aria-hidden','true'); }
 
@@ -1293,7 +1180,7 @@ function updateDrawer(){
   const n = $('drawerName'), l = $('drawerLevel'), ph = $('drawerPhoto'), lo = $('btnLogout');
   if(!n) return;
   if(user){
-    n.textContent = (user.pre||'') + ' ' + (user.nom||'');
+    n.textContent = ((user.pre || '') + ' ' + (user.nom || '')).trim() || user.email || 'Membre';
     const xp = user.xp || 0;
     const lv = levelForXp(xp);
     l.textContent = lv.name + ' • ' + xp + ' XP';
@@ -1305,7 +1192,7 @@ function updateDrawer(){
   $$('#drawerNav a').forEach(a => { if(a.dataset.auth === '1') a.classList.toggle('hidden', !user); });
 }
 function updateHeader(){
-  const el = $('headerUser'); if(el) el.textContent = user ? (user.pre || user.nom || 'Connecté') : 'Invité';
+  const el = $('headerUser'); if(el) el.textContent = user ? (user.pre || user.nom || user.email || 'Connecté') : 'Invité';
   const dot = $('statusDot'); const txt = $('onlineTxt');
   if(dot && txt){ dot.classList.toggle('offline', !online); txt.textContent = online ? 'en ligne' : 'hors ligne'; }
 }
@@ -1316,11 +1203,7 @@ function levelForXp(xp){
   return { name: cur.name, pct, next };
 }
 
-/* ============================================================
-   PARTIE A — INSCRIPTION MEMBRE + VÉRIFICATION EMAIL
-   ============================================================ */
-
-/* Bouton "Renvoyer l'e-mail de vérification" (login + registerSuccess) */
+/* ========== RESEND VERIFICATION ========== */
 async function resendBtn(on){
   const btn1 = $('resendVerifyBtn');
   const btn2 = $('resendVerifyBtn2');
@@ -1329,18 +1212,16 @@ async function resendBtn(on){
     if(btn2) btn2.style.display = 'inline-flex';
     return;
   }
-  /* Envoi du mail */
   const fb = await waitForFB();
   if(!fb || !fb.auth.currentUser){
-    toast('Aucun compte connecté. Connectez-vous d\'abord.', 'error');
+    toast('Connectez-vous d\'abord.', 'error');
     return;
   }
   const fu = fb.auth.currentUser;
   if(fu.emailVerified){
-    toast('Cette adresse e-mail est déjà vérifiée.', 'success');
+    toast('Adresse déjà vérifiée.', 'success');
     return;
   }
-  /* Cooldown */
   const last = DB.get('verifyEmailLastSent', 0);
   const elapsed = Date.now() - last;
   if(elapsed < CONFIG.EMAIL_RESEND_COOLDOWN_MS){
@@ -1352,26 +1233,17 @@ async function resendBtn(on){
     await withLoading(btn1 || btn2, async () => {
       await fu.sendEmailVerification();
       DB.set('verifyEmailLastSent', Date.now());
-      toast('E-mail de vérification renvoyé. Vérifiez votre boîte Gmail.', 'success');
-      const msg = $('loginMsg');
-      if(msg) showMsg(msg, '📧 Un nouvel e-mail de vérification a été envoyé. Vérifiez aussi les <em>spams</em>.', 'info');
+      toast('E-mail de vérification renvoyé.', 'success');
     });
   } catch (e) {
-    console.error('[JDSEM] Erreur renvoi email :', e);
-    let msg = 'Erreur lors de l\'envoi. Réessayez plus tard.';
-    if(e.code === 'auth/too-many-requests') msg = 'Trop de demandes. Réessayez dans quelques minutes.';
-    if(e.code === 'auth/network-request-failed') msg = 'Pas de connexion Internet. Vérifiez votre réseau.';
-    toast(msg, 'error');
-    const msgEl = $('loginMsg');
-    if(msgEl) showMsg(msgEl, '❌ ' + msg, 'error');
+    console.error(e);
+    toast('Erreur : ' + (e.code || e.message), 'error');
   }
 }
 
-/* ---------- INSCRIPTION (signup) ---------- */
+/* ========== INSCRIPTION ========== */
 async function signup(e){
   if(e) e.preventDefault();
-
-  /* 1) Récupération des champs */
   const f = {
     lastName: ($('regLastName')?.value || '').trim(),
     firstName: ($('regFirstName')?.value || '').trim(),
@@ -1384,245 +1256,166 @@ async function signup(e){
     isPublic: $('regPublic')?.checked || false,
     consent: $('regConsent')?.checked || false
   };
-
-  /* 2) Validation côté client */
   const errors = {};
   if(!f.lastName) errors.lastName = 'Nom requis.';
   if(!f.firstName) errors.firstName = 'Prénoms requis.';
   if(!f.email) errors.email = 'E-mail requis.';
   else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) errors.email = 'E-mail invalide.';
   if(!f.phone) errors.phone = 'Téléphone requis.';
-  else if(!/^[+]?[\d\s().-]{8,}$/.test(f.phone)) errors.phone = 'Format de téléphone invalide.';
   if(!f.level) errors.level = 'Classe requise.';
-  if(!pwdValid(f.pwd)) errors.pwd = '8+ car., majuscule, minuscule, chiffre, caractère spécial.';
-  if(f.pwd !== f.pwd2) errors.pwd2 = 'Les mots de passe ne correspondent pas.';
-  if(!f.consent) errors.consent = 'Vous devez accepter la politique de confidentialité.';
+  if(!pwdValid(f.pwd)) errors.pwd = '8+ car., maj, min, chiffre, spécial.';
+  if(f.pwd !== f.pwd2) errors.pwd2 = 'Mots de passe différents.';
+  const errMap = { lastName: 'regLastNameErr', firstName: 'regFirstNameErr', email: 'regEmailErr', phone: 'regPhoneErr', level: 'regLevelErr', pwd: 'regPwdErr', pwd2: 'regPwd2Err' };
+  Object.entries(errMap).forEach(([k, id]) => { const el = $(id); if(el) el.textContent = errors[k] || ''; });
+  if(Object.keys(errors).length > 0){ toast('Corrigez les erreurs.', 'error'); return; }
 
-  /* Affichage des erreurs */
-  const errMap = {
-    lastName: 'regLastNameErr', firstName: 'regFirstNameErr', email: 'regEmailErr',
-    phone: 'regPhoneErr', level: 'regLevelErr', pwd: 'regPwdErr', pwd2: 'regPwd2Err'
-  };
-  Object.entries(errMap).forEach(([k, id]) => {
-    const el = $(id); if(el) el.textContent = errors[k] || '';
-  });
-
-  if(Object.keys(errors).length > 0){
-    toast('Veuillez corriger les erreurs.', 'error');
-    return;
-  }
-
-  /* 3) Attente de Firebase */
   const btn = $('registerBtn');
   await withLoading(btn, async () => {
     const fb = await waitForFB();
-    if(!fb){
-      showMsg($('regMsg'), '❌ Firebase n\'a pas pu être chargé. Vérifiez votre connexion Internet.', 'error');
-      return;
-    }
-    if(!fbReady){
-      showMsg($('regMsg'), '❌ Firebase n\'est pas prêt. Réessayez dans quelques secondes.', 'error');
-      return;
-    }
-
-    /* 4) Vérification doublons téléphone (local + Firestore) */
-    try {
-      const qPhone = query(collection(fb.db, 'users'), where('num', '==', f.phone));
-      const snapPhone = await fb.getDocs(qPhone);
-      if(snapPhone.size >= CONFIG.MAX_ACCOUNTS_PER_PHONE){
-        showMsg($('regMsg'), `❌ Maximum ${CONFIG.MAX_ACCOUNTS_PER_PHONE} comptes par numéro.`, 'error');
-        return;
-      }
-      /* Vérification email déjà utilisé */
-      const qEmail = query(collection(fb.db, 'users'), where('email', '==', f.email));
-      const snapEmail = await fb.getDocs(qEmail);
-      if(snapEmail.size > 0){
-        showMsg($('regMsg'), '❌ Ce Gmail est déjà utilisé.', 'error');
-        return;
-      }
-    } catch (e) {
-      console.warn('[JDSEM] Vérification doublons échouée :', e);
-      /* On continue quand même : Firebase Auth refusera les doublons d'email */
-    }
-
-    /* 5) Création du compte Firebase Authentication */
+    if(!fb || !fbReady){ showMsg($('regMsg'), '❌ Firebase indisponible.', 'error'); return; }
     let cred;
     try {
       cred = await fb.createUserWithEmailAndPassword(fb.auth, f.email, f.pwd);
     } catch (e) {
-      let msg = 'Erreur lors de la création du compte.';
+      let msg = 'Erreur création compte.';
       if(e.code === 'auth/email-already-in-use') msg = 'Ce Gmail est déjà utilisé.';
       if(e.code === 'auth/weak-password') msg = 'Mot de passe trop faible.';
-      if(e.code === 'auth/invalid-email') msg = 'Adresse e-mail invalide.';
-      if(e.code === 'auth/network-request-failed') msg = 'Pas de connexion Internet.';
+      if(e.code === 'auth/invalid-email') msg = 'E-mail invalide.';
       showMsg($('regMsg'), '❌ ' + msg, 'error');
       return;
     }
-
+    try { await cred.user.sendEmailVerification(); DB.set('verifyEmailLastSent', Date.now()); } catch (e) {}
     const firebaseUid = cred.user.uid;
-
-    /* 6) Envoi du mail de vérification */
-    try {
-      await cred.user.sendEmailVerification();
-      DB.set('verifyEmailLastSent', Date.now());
-    } catch (e) {
-      console.warn('[JDSEM] Impossible d\'envoyer l\'email de vérification :', e);
-    }
-
-    /* 7) Création du profil Firestore */
     const id = await jdNextId();
     const now = nowISO();
-    const photoFile = $('regPhoto')?.files?.[0];
     let photo = '';
-    if(photoFile){
-      try { photo = await jdImage(photoFile); }
-      catch(e) { console.warn('Photo :', e); }
-    }
+    const photoFile = $('regPhoto')?.files?.[0];
+    if(photoFile){ try { photo = await jdImage(photoFile); } catch(e) {} }
     const profile = {
-      uid: firebaseUid,
-      id, nom: f.lastName, pre: f.firstName,
+      uid: firebaseUid, id,
+      nom: f.lastName, pre: f.firstName,
       num: f.phone, email: f.email, classe: f.level,
       birthYear: f.birthYear, minor: isMinor(f.birthYear),
-      photo: photo, public: !!f.isPublic, disabled: false,
+      photo, public: !!f.isPublic, disabled: false,
       createdAt: now, cardIssuedAt: now, cardExpiresAt: jdAddYear(now),
       cardRenewals: 0, lastCardRenewalAt: '',
       xp: 50, badges: [], skills: [], results: [],
       emailVerified: false,
-      history: [{ type:'inscription', label:'Inscription réussie', at: now }],
-      version: CONFIG.APP_VERSION
+      history: [{ type:'inscription', label:'Inscription réussie', at: now }]
     };
     try {
       await fb.setDoc(fb.doc(fb.db, 'users', firebaseUid), profile);
       await fb.setDoc(fb.doc(fb.db, 'publicProfiles', firebaseUid), {
         displayName: (f.firstName + ' ' + f.lastName).trim(),
-        level: f.level,
-        photoURL: photo || null,
-        public: !!f.isPublic
+        level: f.level, photoURL: photo || null, public: !!f.isPublic
       });
     } catch (e) {
-      console.error('[JDSEM] Erreur Firestore :', e);
-      showMsg($('regMsg'), '❌ Erreur lors de l\'enregistrement. Contactez le support.', 'error');
+      showMsg($('regMsg'), '❌ Erreur Firestore : ' + (e.code || e.message), 'error');
       return;
     }
-
-    /* 8) Sauvegarde locale (cache) */
-    const inscrits = DB.get('inscrits', []);
-    inscrits.push(profile);
-    DB.set('inscrits', inscrits);
-
-    /* 9) Déconnexion pour forcer la vérification email */
+    const inscrits = DB.get('inscrits', []); inscrits.push(profile); DB.set('inscrits', inscrits);
     try { await fb.signOut(fb.auth); } catch {}
-
-    /* 10) Affichage écran de confirmation */
-    const emailDisp = $('verifyEmailDisplay');
-    if(emailDisp) emailDisp.textContent = f.email;
-    toast('Compte créé ! Vérifiez votre Gmail. 📧', 'success');
+    const disp = $('verifyEmailDisplay'); if(disp) disp.textContent = f.email;
+    toast('Compte créé ! Vérifiez votre Gmail.', 'success');
     go('registerSuccess');
   });
 }
 
-/* ============================================================
-   CONNEXION (login) AVEC VÉRIFICATION EMAIL OBLIGATOIRE
-   ============================================================ */
+/* ========== CONNEXION (avec création auto du profil) ========== */
 async function login(e){
   if(e) e.preventDefault();
-
   const id = ($('loginId')?.value || '').trim().toLowerCase();
   const pwd = $('loginPwd')?.value || '';
   const msgEl = $('loginMsg');
-
-  if(!id || !pwd){
-    showMsg(msgEl, '❌ Remplissez tous les champs.', 'error');
-    return;
-  }
-
-  /* Verrouillage tentatives */
+  if(!id || !pwd){ showMsg(msgEl, '❌ Remplissez tous les champs.', 'error'); return; }
   const v = DB.get('loginLock', { n: 0, until: 0 });
   if(v.until > Date.now()){
     const s = Math.ceil((v.until - Date.now()) / 1000);
     showMsg(msgEl, `⏳ Trop de tentatives. Réessayez dans ${s}s.`, 'error');
     return;
   }
-
   const btn = $('loginBtn');
   await withLoading(btn, async () => {
     const fb = await waitForFB();
-    if(!fb || !fbReady){
-      showMsg(msgEl, '❌ Firebase indisponible. Vérifiez votre connexion Internet.', 'error');
-      return;
-    }
-
-    /* Identifier l'email (l'utilisateur peut saisir email ou téléphone) */
+    if(!fb || !fbReady){ showMsg(msgEl, '❌ Firebase indisponible.', 'error'); return; }
     let email = id;
     if(!id.includes('@')){
-      /* C'est un téléphone → chercher l'email associé dans Firestore */
       try {
-        const q = query(collection(fb.db, 'users'), where('num', '==', id));
+        const q = fb.query(fb.collection(fb.db, 'users'), fb.where('num', '==', id));
         const snap = await fb.getDocs(q);
-        if(snap.empty){
-          showMsg(msgEl, '❌ Identifiants incorrects.', 'error');
-          return;
-        }
+        if(snap.empty){ showMsg(msgEl, '❌ Identifiants incorrects.', 'error'); return; }
         email = snap.docs[0].data().email;
-      } catch (e) {
-        showMsg(msgEl, '❌ Erreur lors de la recherche du compte.', 'error');
-        return;
-      }
+      } catch (e) { showMsg(msgEl, '❌ Erreur recherche compte.', 'error'); return; }
     }
-
-    /* Connexion Firebase Auth */
     let cred;
     try {
       cred = await fb.signInWithEmailAndPassword(fb.auth, email, pwd);
     } catch (e) {
       const nv = { n: v.n + 1, until: 0 };
-      if(nv.n >= CONFIG.MAX_LOGIN_ATTEMPTS){
-        nv.until = Date.now() + CONFIG.LOCK_MINUTES * 60 * 1000;
-        nv.n = 0;
-      }
+      if(nv.n >= CONFIG.MAX_LOGIN_ATTEMPTS){ nv.until = Date.now() + CONFIG.LOCK_MINUTES * 60 * 1000; nv.n = 0; }
       DB.set('loginLock', nv);
       let msg = 'Identifiants incorrects.';
-      if(e.code === 'auth/too-many-requests') msg = 'Trop de tentatives. Réessayez plus tard.';
-      if(e.code === 'auth/network-request-failed') msg = 'Pas de connexion Internet.';
+      if(e.code === 'auth/too-many-requests') msg = 'Trop de tentatives.';
       showMsg(msgEl, '❌ ' + msg, 'error');
       return;
     }
-
-    /* Vérification de l'email OBLIGATOIRE */
-    try {
-      await cred.user.reload();
-    } catch (e) {
-      console.warn('reload :', e);
-    }
+    try { await cred.user.reload(); } catch {}
     const fu = fb.auth.currentUser;
     if(!fu.emailVerified){
-      showMsg(msgEl,
-        '📧 <strong>Ton Gmail n\'est pas encore vérifié.</strong><br>' +
-        'Ouvre l\'e-mail reçu de Firebase et clique sur le lien.<br>' +
-        'Vérifie aussi les <em>spams</em>.',
-        'error');
+      showMsg(msgEl, '📧 <strong>Ton Gmail n\'est pas encore vérifié.</strong><br>Ouvre l\'e-mail reçu et clique sur le lien.', 'error');
       resendBtn(true);
-      /* On ne déconnecte pas tout de suite pour permettre le renvoi */
       return;
     }
-
-    /* Email vérifié → reset cooldown */
     DB.set('loginLock', { n: 0, until: 0 });
     DB.set('verifyEmailLastSent', 0);
 
-    /* Charger le profil Firestore */
+    /* ==== Chargement du profil + CRÉATION AUTO si manquant ==== */
     try {
       const userDoc = await fb.getDoc(fb.doc(fb.db, 'users', fu.uid));
       if(!userDoc.exists()){
-        showMsg(msgEl, '❌ Profil introuvable. Contactez le support.', 'error');
-        return;
+        console.warn('[JDSEM] Document users/' + fu.uid + ' manquant. Création automatique...');
+        const minimalProfile = {
+          uid: fu.uid,
+          id: 'JD-' + String(Date.now()).slice(-6),
+          nom: (fu.email || 'Membre').split('@')[0],
+          pre: '',
+          email: fu.email || '',
+          num: '',
+          classe: 'Non renseigné',
+          photo: '',
+          public: false,
+          disabled: false,
+          xp: 50,
+          badges: [],
+          skills: [],
+          results: [],
+          createdAt: nowISO(),
+          cardIssuedAt: nowISO(),
+          cardExpiresAt: jdAddYear(nowISO()),
+          emailVerified: true,
+          history: []
+        };
+        try {
+          await fb.setDoc(fb.doc(fb.db, 'users', fu.uid), minimalProfile);
+          user = minimalProfile;
+          firebaseUser = fu;
+          toast('Profil créé automatiquement. Bienvenue !', 'success');
+          go('dashboard');
+          return;
+        } catch(e){
+          showMsg(msgEl,
+            '❌ Impossible de créer le profil.<br>' +
+            'Code : ' + (e.code || e.message) + '<br>' +
+            'Vérifiez que les règles Firestore autorisent l\'écriture sur <code>users/{uid}</code>.',
+            'error');
+          return;
+        }
       }
       const profile = userDoc.data();
       profile.uid = fu.uid;
       profile.emailVerified = true;
       user = profile;
       firebaseUser = fu;
-      /* Mise à jour du cache local */
       const inscrits = DB.get('inscrits', []);
       const idx = inscrits.findIndex(x => x.id === profile.id);
       if(idx >= 0) inscrits[idx] = profile; else inscrits.push(profile);
@@ -1631,125 +1424,92 @@ async function login(e){
       toast('Bienvenue ' + (profile.pre || '') + ' ! 🎉', 'success');
       go('dashboard');
     } catch (e) {
-      console.error('[JDSEM] Erreur chargement profil :', e);
-      showMsg(msgEl, '❌ Erreur lors du chargement du profil.', 'error');
+      if(e.code === 'permission-denied'){
+        showMsg(msgEl,
+          '❌ Accès refusé à votre profil.<br>' +
+          'Les règles Firestore bloquent <code>users/' + fu.uid + '</code>.<br>' +
+          'Vérifiez que les règles sont publiées dans la console Firebase.',
+          'error');
+      } else {
+        showMsg(msgEl, '❌ Erreur : ' + (e.code || e.message), 'error');
+      }
     }
   });
 }
 
-/* ============================================================
-   PARTIE B — RESET MOT DE PASSE MEMBRE (via Firebase)
-   ============================================================ */
+/* ========== RESET MEMBRE ========== */
 async function reset(e){
   if(e) e.preventDefault();
   const email = ($('forgotEmail')?.value || '').trim().toLowerCase();
   const msgEl = $('forgotMsg');
   if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-    showMsg(msgEl, '❌ Entrez une adresse e-mail valide.', 'error');
-    return;
+    showMsg(msgEl, '❌ E-mail invalide.', 'error'); return;
   }
   const btn = $('forgotBtn');
   await withLoading(btn, async () => {
     const fb = await waitForFB();
-    if(!fb || !fbReady){
-      showMsg(msgEl, '❌ Firebase indisponible.', 'error');
-      return;
-    }
+    if(!fb || !fbReady){ showMsg(msgEl, '❌ Firebase indisponible.', 'error'); return; }
     try {
       await fb.sendPasswordResetEmail(fb.auth, email);
-      /* ⚠️ Ne pas révéler si l'email existe ou non (anti-énumération) */
       showMsg(msgEl,
-        '✅ Si un compte existe avec <strong>' + esc(email) + '</strong>, ' +
-        'un lien de réinitialisation a été envoyé.<br>' +
-        'Vérifiez votre boîte Gmail et les <em>spams</em>.',
+        '✅ Si un compte existe avec <strong>' + esc(email) + '</strong>, un lien a été envoyé.<br>Vérifiez votre Gmail et les <em>spams</em>.',
         'success');
     } catch (e) {
-      console.error('[JDSEM] Erreur reset :', e);
-      let msg = 'Erreur lors de l\'envoi.';
-      if(e.code === 'auth/too-many-requests') msg = 'Trop de demandes. Réessayez plus tard.';
-      if(e.code === 'auth/network-request-failed') msg = 'Pas de connexion Internet.';
-      showMsg(msgEl, '❌ ' + msg, 'error');
+      showMsg(msgEl, '❌ Erreur : ' + (e.code || e.message), 'error');
     }
   });
 }
 
-/* ============================================================
-   PARTIE C — RÉCUPÉRATION CODE SECRET FONDATEUR
-   ============================================================ */
-
-/* Toggle UI pour le bloc de récupération */
+/* ========== RÉCUPÉRATION CODE FONDATEUR ========== */
 function jdMailResetToggle(){
   const blocC = $('blocC'), blocE = $('blocE'), blocR = $('blocR');
   if(!blocR) return;
   const isOpen = blocR.style.display !== 'none';
   if(isOpen){
-    /* Fermer → retour à l'écran de login fondateur */
     blocR.style.display = 'none';
     const ex = !!DB.get('fondCode');
     blocC.style.display = ex ? 'none' : 'block';
     blocE.style.display = ex ? 'block' : 'none';
   } else {
-    /* Ouvrir */
     blocC.style.display = 'none';
     blocE.style.display = 'none';
     blocR.style.display = 'block';
-    /* Réinitialiser l'UI */
-    const emailEl = $('fondResetEmail');
-    if(emailEl) emailEl.value = CONFIG.FOUNDER_EMAIL;
+    const emailEl = $('fondResetEmail'); if(emailEl) emailEl.value = CONFIG.FOUNDER_EMAIL;
     const step1 = $('fondResetStep1'), step2 = $('fondResetStep2');
     if(step1) step1.style.display = 'block';
     if(step2) step2.style.display = 'none';
     hideMsg($('fondResetMsg'));
   }
 }
-
-/* Envoi du lien de réinitialisation au fondateur */
 async function jdMailSend(e){
   if(e) e.preventDefault();
   const email = ($('fondResetEmail')?.value || '').trim().toLowerCase();
   const msgEl = $('fondResetMsg');
-  if(!email || email !== CONFIG.FOUNDER_EMAIL){
-    showMsg(msgEl, '❌ Seul le Gmail officiel du fondateur est autorisé.', 'error');
-    return;
+  if(email !== CONFIG.FOUNDER_EMAIL){
+    showMsg(msgEl, '❌ Seul le Gmail officiel du fondateur est autorisé.', 'error'); return;
   }
-  /* Cooldown */
   const last = DB.get('fondMailLastSent', 0);
-  const elapsed = Date.now() - last;
-  if(elapsed < CONFIG.EMAIL_RESEND_COOLDOWN_MS){
-    const s = Math.ceil((CONFIG.EMAIL_RESEND_COOLDOWN_MS - elapsed) / 1000);
-    showMsg(msgEl, `⏳ Patientez ${s}s avant de renvoyer.`, 'warning');
-    return;
+  if(Date.now() - last < CONFIG.EMAIL_RESEND_COOLDOWN_MS){
+    showMsg(msgEl, '⏳ Patientez avant de renvoyer.', 'warning'); return;
   }
   const btn = $('btnMailSend');
   await withLoading(btn, async () => {
     const fb = await waitForFB();
-    if(!fb || !fbReady){
-      showMsg(msgEl, '❌ Firebase indisponible.', 'error');
-      return;
-    }
+    if(!fb || !fbReady){ showMsg(msgEl, '❌ Firebase indisponible.', 'error'); return; }
     try {
       await fb.sendPasswordResetEmail(fb.auth, email);
       DB.set('fondMailLastSent', Date.now());
       showMsg(msgEl,
-        '✅ Un lien de réinitialisation a été envoyé à <strong>' + esc(email) + '</strong>.<br>' +
-        'Ouvrez-le, définissez un mot de passe temporaire, puis revenez ici.',
+        '✅ Un lien a été envoyé à <strong>' + esc(email) + '</strong>.<br>Ouvrez-le, définissez un mot de passe temporaire, puis revenez ici.',
         'success');
       const step1 = $('fondResetStep1'), step2 = $('fondResetStep2');
       if(step1) step1.style.display = 'none';
       if(step2) step2.style.display = 'block';
-      /* Proposer l'adresse */
-      const tmpPwd = $('fondResetTmpPwd'); if(tmpPwd) tmpPwd.focus();
     } catch (e) {
-      console.error('[Fond] Erreur envoi lien :', e);
-      let msg = 'Erreur lors de l\'envoi.';
-      if(e.code === 'auth/too-many-requests') msg = 'Trop de demandes. Réessayez plus tard.';
-      if(e.code === 'auth/network-request-failed') msg = 'Pas de connexion Internet.';
-      showMsg(msgEl, '❌ ' + msg, 'error');
+      showMsg(msgEl, '❌ Erreur : ' + (e.code || e.message), 'error');
     }
   });
 }
-
-/* Validation du nouveau code fondateur */
 async function jdMailReset(e){
   if(e) e.preventDefault();
   const email = ($('fondResetEmail')?.value || '').trim().toLowerCase();
@@ -1757,188 +1517,63 @@ async function jdMailReset(e){
   const newCode = $('fondResetNewCode')?.value || '';
   const newCode2 = $('fondResetNewCode2')?.value || '';
   const msgEl = $('fondResetMsg');
-
-  /* Validations */
-  if(email !== CONFIG.FOUNDER_EMAIL){
-    showMsg(msgEl, '❌ Seul le Gmail officiel du fondateur est autorisé.', 'error');
-    return;
-  }
-  if(!tmpPwd){
-    showMsg(msgEl, '❌ Le mot de passe temporaire est requis.', 'error');
-    return;
-  }
-  if(newCode.length < 6){
-    showMsg(msgEl, '❌ Le nouveau code doit faire au moins 6 caractères.', 'error');
-    return;
-  }
-  if(newCode !== newCode2){
-    showMsg(msgEl, '❌ Les deux codes ne correspondent pas.', 'error');
-    return;
-  }
-
+  if(email !== CONFIG.FOUNDER_EMAIL){ showMsg(msgEl, '❌ Gmail non autorisé.', 'error'); return; }
+  if(!tmpPwd){ showMsg(msgEl, '❌ Mot de passe temporaire requis.', 'error'); return; }
+  if(newCode.length < 6){ showMsg(msgEl, '❌ Code : 6 caractères min.', 'error'); return; }
+  if(newCode !== newCode2){ showMsg(msgEl, '❌ Codes différents.', 'error'); return; }
   const btn = $('btnMailReset');
   await withLoading(btn, async () => {
     const fb = await waitForFB();
-    if(!fb || !fbReady){
-      showMsg(msgEl, '❌ Firebase indisponible.', 'error');
-      return;
-    }
-
-    /* 1) Connexion Firebase avec le mot de passe temporaire */
+    if(!fb || !fbReady){ showMsg(msgEl, '❌ Firebase indisponible.', 'error'); return; }
     let cred;
     try {
       cred = await fb.signInWithEmailAndPassword(fb.auth, email, tmpPwd);
     } catch (e) {
-      let msg = 'Mot de passe temporaire incorrect.';
-      if(e.code === 'auth/wrong-password') msg = 'Le mot de passe temporaire est incorrect.';
-      if(e.code === 'auth/user-not-found') msg = 'Compte introuvable.';
-      if(e.code === 'auth/too-many-requests') msg = 'Trop de tentatives. Réessayez plus tard.';
-      if(e.code === 'auth/network-request-failed') msg = 'Pas de connexion Internet.';
-      showMsg(msgEl, '❌ ' + msg, 'error');
-      return;
+      showMsg(msgEl, '❌ Mot de passe temporaire incorrect.', 'error'); return;
     }
-
-    /* 2) Vérifier que l'email est vérifié */
-    try {
-      await cred.user.reload();
-    } catch {}
+    try { await cred.user.reload(); } catch {}
     const fu = fb.auth.currentUser;
     if(!fu.emailVerified){
       try { await fb.signOut(fb.auth); } catch {}
-      showMsg(msgEl,
-        '❌ Votre Gmail n\'est pas vérifié. Vérifiez-le avant de continuer.',
-        'error');
-      return;
+      showMsg(msgEl, '❌ Gmail non vérifié.', 'error'); return;
     }
-
-    /* 3) Vérifier les droits administrateur dans Firestore */
-    let hasFounderRights = false;
+    /* Vérifier droits fondateur */
+    let hasFounderRights = (fu.email === CONFIG.FOUNDER_EMAIL);
     try {
       const admDoc = await fb.getDoc(fb.doc(fb.db, 'admins', fu.uid));
       if(admDoc.exists()) hasFounderRights = true;
-    } catch (e) {
-      console.warn('[Fond] Erreur vérification droits :', e);
-    }
-    /* Fallback : vérifier l'email du token */
-    if(!hasFounderRights && fu.email === CONFIG.FOUNDER_EMAIL){
-      hasFounderRights = true;
-    }
+    } catch (e) { /* Si Firestore bloque, on utilise le fallback email */ }
     if(!hasFounderRights){
       try { await fb.signOut(fb.auth); } catch {}
-      showMsg(msgEl,
-        '❌ Ce compte n\'a pas les droits de fondateur.<br>' +
-        'Contactez le support si vous pensez que c\'est une erreur.',
-        'error');
-      return;
+      showMsg(msgEl, '❌ Compte non autorisé.', 'error'); return;
     }
-
-    /* 4) Mettre à jour le mot de passe Firebase (le "mot de passe temporaire" devient le mot de passe de connexion Firebase du fondateur) */
-    try {
-      await fu.updatePassword(newCode);
-    } catch (e) {
-      console.warn('[Fond] updatePassword échoué (peut-être besoin de reauth) :', e);
-      /* On continue quand même : le code fondateur est stocké séparément */
-    }
-
-    /* 5) Hacher le nouveau code fondateur et le sauvegarder localement + Firestore */
+    /* Mettre à jour le mot de passe Firebase */
+    try { await fu.updatePassword(newCode); } catch (e) { console.warn(e); }
+    /* Hacher et sauvegarder le code fondateur */
     const codeHash = await hashF(newCode);
     DB.set('fondCode', codeHash);
-
     try {
       await fb.setDoc(fb.doc(fb.db, 'admins', fu.uid), {
-        uid: fu.uid,
-        email: fu.email,
-        founderCodeHash: codeHash,
-        updatedAt: fb.serverTimestamp(),
-        role: 'founder'
+        uid: fu.uid, email: fu.email, role: 'founder',
+        founderCodeHash: codeHash, updatedAt: fb.serverTimestamp()
       }, { merge: true });
-    } catch (e) {
-      console.warn('[Fond] Erreur sauvegarde Firestore :', e);
-    }
-
-    /* 6) Déconnexion + verrouillage */
+    } catch (e) { console.warn(e); }
     try { await fb.signOut(fb.auth); } catch {}
-    firebaseUser = null;
-    user = null;
-    unlocked = false;
-
-    showMsg(msgEl,
-      '✅ <strong>Nouveau code secret défini avec succès !</strong><br>' +
-      'Vous pouvez maintenant vous reconnecter avec votre nouveau code.',
-      'success');
-
-    /* 7) Retour à l'écran de login fondateur après 3 secondes */
+    firebaseUser = null; user = null; unlocked = false;
+    showMsg(msgEl, '✅ <strong>Nouveau code défini !</strong> Reconnectez-vous.', 'success');
     setTimeout(() => {
-      jdMailResetToggle(); /* fermer le bloc reset */
+      jdMailResetToggle();
       const ex = !!DB.get('fondCode');
       if($('blocC')) $('blocC').style.display = ex ? 'none' : 'block';
       if($('blocE')) $('blocE').style.display = ex ? 'block' : 'none';
-      if($('msgF')) $('msgF').textContent = 'Nouveau code actif. Connectez-vous avec votre nouveau code.';
+      if($('msgF')) $('msgF').textContent = 'Nouveau code actif.';
     }, 3000);
   });
 }
 
-/* ============================================================
-   INITIALISATION FIREBASE
-   ============================================================ */
-async function initFirebase(){
-  try {
-    const fb = await waitForFB();
-    if(!fb){
-      console.warn('[JDSEM] Firebase non disponible');
-      return;
-    }
-    FB = fb;
-    fbReady = true;
-
-    /* Écouter l'état d'authentification */
-    fb.onAuthStateChanged(fb.auth, async (fu) => {
-      firebaseUser = fu;
-      if(fu){
-        /* Vérifier l'email */
-        if(!fu.emailVerified){
-          /* Non vérifié → on déconnecte */
-          try { await fb.signOut(fb.auth); } catch {}
-          return;
-        }
-        /* Charger le profil Firestore */
-        try {
-          const userDoc = await fb.getDoc(fb.doc(fb.db, 'users', fu.uid));
-          if(userDoc.exists()){
-            const profile = userDoc.data();
-            profile.uid = fu.uid;
-            profile.emailVerified = true;
-            user = profile;
-            updateDrawer(); updateHeader();
-          }
-        } catch (e) {
-          console.warn('[JDSEM] Erreur chargement profil à la reconnexion :', e);
-        }
-      } else {
-        /* Déconnecté */
-        if(user && !DB.get('session')){
-          user = null;
-          updateDrawer(); updateHeader();
-        }
-      }
-    });
-
-    console.log('[JDSEM] Firebase prêt ✅');
-  } catch (e) {
-    console.error('[JDSEM] initFirebase erreur :', e);
-  }
-}
-
-/* ============================================================
-   DÉCONNEXION
-   ============================================================ */
+/* ========== DÉCONNEXION ========== */
 async function logout(){
-  try {
-    const fb = await waitForFB();
-    if(fb) await fb.signOut(fb.auth);
-  } catch (e) {
-    console.warn('[JDSEM] signOut :', e);
-  }
+  try { const fb = await waitForFB(); if(fb) await fb.signOut(fb.auth); } catch {}
   user = null; firebaseUser = null;
   DB.del('session');
   updateDrawer(); updateHeader();
@@ -1946,50 +1581,48 @@ async function logout(){
   go('welcome');
 }
 
-/* ============================================================
-   DASHBOARD
-   ============================================================ */
+/* ========== DASHBOARD / PROFIL ========== */
 function renderDashboard(){
   if(!user) return;
   const xp = user.xp || 0;
   const lv = levelForXp(xp);
-  $('dashLevel').textContent = lv.name;
-  $('dashProgress').style.width = lv.pct + '%';
-  $('dashXp').textContent = xp;
-  $('dashId').textContent = user.id;
+  const set = (id, val) => { const e = $(id); if(e) e.textContent = val; };
+  set('dashLevel', lv.name);
+  const pg = $('dashProgress'); if(pg) pg.style.width = lv.pct + '%';
+  set('dashXp', xp);
+  set('dashId', user.id || '—');
   const skills = user.skills || [];
-  $('dashSkills').textContent = skills.filter(s => s.acquired).length;
-  if(skills.length){
-    $('dashSkillList').innerHTML = skills.map(s =>
-      `<span class="badge ${s.acquired ? 'badge-green' : ''}">
-        ${s.acquired ? '✅' : '⏳'} ${esc(s.name)}
-      </span>`).join(' ');
-  } else {
-    $('dashSkillList').textContent = 'Aucune compétence acquise.';
+  set('dashSkills', skills.filter(s => s.acquired).length);
+  const skEl = $('dashSkillList');
+  if(skEl){
+    if(skills.length){
+      skEl.innerHTML = skills.map(s => `<span class="badge ${s.acquired ? 'badge-green' : ''}">${s.acquired ? '✅' : '⏳'} ${esc(s.name)}</span>`).join(' ');
+    } else {
+      skEl.textContent = 'Aucune compétence acquise.';
+    }
   }
 }
 
-/* ============================================================
-   PROFIL
-   ============================================================ */
 function renderProfile(){
   if(!user) return;
   const u = user;
   const lv = levelForXp(u.xp || 0);
-  $('profileCard').innerHTML = `
+  const pc = $('profileCard');
+  if(!pc) return;
+  pc.innerHTML = `
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
       <img src="${u.photo || JD_LOGO_SRC}" alt="" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--c-or)">
       <div style="flex:1;min-width:180px">
-        <h3 style="margin:0">${esc(u.pre)} ${esc(u.nom)}</h3>
-        <div style="color:var(--gris);font-size:.85rem">${esc(u.email)}</div>
-        <div style="color:var(--gris);font-size:.85rem">${esc(u.num)}</div>
+        <h3 style="margin:0">${esc(u.pre || '')} ${esc(u.nom || '')}</h3>
+        <div style="color:var(--gris);font-size:.85rem">${esc(u.email || '')}</div>
+        <div style="color:var(--gris);font-size:.85rem">${esc(u.num || '')}</div>
       </div>
     </div>
     <div style="margin-top:12px">
       <span class="badge badge-green">${lv.name}</span>
       <span class="badge badge-yellow">${u.xp||0} XP</span>
-      <span class="badge">${esc(u.classe)}</span>
-      <span class="badge" style="font-family:var(--font-mono)">${esc(u.id)}</span>
+      <span class="badge">${esc(u.classe || '')}</span>
+      <span class="badge" style="font-family:var(--font-mono)">${esc(u.id || '')}</span>
     </div>
     <div style="margin-top:12px">
       <label class="checkbox"><input type="checkbox" id="profPublic" ${u.public?'checked':''}>
@@ -2001,127 +1634,98 @@ function renderProfile(){
       </div>
       <input type="file" id="profPhotoInput" accept="image/*" hidden>
     </div>`;
-  $('profSave').addEventListener('click', async () => {
+  $('profSave')?.addEventListener('click', async () => {
     user.public = $('profPublic').checked;
     try {
       const fb = await waitForFB();
-      if(fb && fbReady && user.uid){
-        await fb.updateDoc(fb.doc(fb.db, 'users', user.uid), { public: user.public });
-      }
-      const inscrits = DB.get('inscrits', []);
-      const idx = inscrits.findIndex(x => x.id === user.id);
-      if(idx >= 0) inscrits[idx] = user;
-      DB.set('inscrits', inscrits);
+      if(fb && fbReady && user.uid) await fb.updateDoc(fb.doc(fb.db, 'users', user.uid), { public: user.public });
       toast('Profil enregistré.', 'success');
-    } catch (e) {
-      toast('Erreur lors de l\'enregistrement.', 'error');
-    }
+    } catch (e) { toast('Erreur : ' + (e.code || e.message), 'error'); }
   });
-  $('profPhoto').addEventListener('click', () => $('profPhotoInput').click());
-  $('profPhotoInput').addEventListener('change', async e => {
+  $('profPhoto')?.addEventListener('click', () => $('profPhotoInput').click());
+  $('profPhotoInput')?.addEventListener('change', async e => {
     const file = e.target.files[0]; if(!file) return;
     try {
       const dataUrl = await jdImage(file);
       user.photo = dataUrl;
       const fb = await waitForFB();
-      if(fb && fbReady && user.uid){
-        await fb.updateDoc(fb.doc(fb.db, 'users', user.uid), { photo: dataUrl });
-      }
+      if(fb && fbReady && user.uid) await fb.updateDoc(fb.doc(fb.db, 'users', user.uid), { photo: dataUrl });
       renderProfile(); updateDrawer();
       toast('Photo mise à jour.', 'success');
     } catch(err){ toast(err.message, 'error'); }
   });
-  $('profCard').addEventListener('click', window.mcOpen);
+  $('profCard')?.addEventListener('click', window.mcOpen);
 }
 
-/* ============================================================
-   EXERCICES
-   ============================================================ */
+/* ========== EXERCICES ========== */
 const EXERCISES_PRACTICE = [
-  { id:'p1', skill:'Pythagore', level:'3e', q:'Dans un triangle rectangle, a=3 et b=4. c = ?',
-    choices:['5','7','12','25'], answer:0, explanation:'c² = 9+16 = 25 → c = 5.' },
-  { id:'p2', skill:'Pythagore', level:'3e', q:'Hypoténuse 10, côté 6. Autre côté ?',
-    choices:['4','8','12','16'], answer:1, explanation:'100 = 36 + b² → b = 8.' },
-  { id:'p3', skill:'Dérivée', level:'1ère', q:'Dérivée de f(x) = x³ ?',
-    choices:['3x²','x²','3x','x⁴/4'], answer:0, explanation:'(xⁿ)\' = n·xⁿ⁻¹ → 3x².' },
-  { id:'p4', skill:'Dérivée', level:'1ère', q:'Dérivée de sin(x) ?',
-    choices:['-sin(x)','cos(x)','-cos(x)','1/cos(x)'], answer:1, explanation:'(sin x)\' = cos x.' },
-  { id:'p5', skill:'Fractions', level:'6e', q:'1/2 + 1/3 = ?',
-    choices:['2/5','1/6','5/6','2/6'], answer:2, explanation:'5/6.' }
+  { id:'p1', skill:'Pythagore', level:'3e', q:'a=3, b=4, c=?', choices:['5','7','12','25'], answer:0, explanation:'c²=9+16=25→c=5.' },
+  { id:'p2', skill:'Pythagore', level:'3e', q:'Hypoténuse 10, côté 6, autre côté ?', choices:['4','8','12','16'], answer:1, explanation:'b=8.' },
+  { id:'p3', skill:'Dérivée', level:'1ère', q:'Dérivée de x³ ?', choices:['3x²','x²','3x','x⁴/4'], answer:0, explanation:'3x².' },
+  { id:'p4', skill:'Dérivée', level:'1ère', q:'Dérivée de sin(x) ?', choices:['-sin(x)','cos(x)','-cos(x)','1/cos(x)'], answer:1, explanation:'cos x.' },
+  { id:'p5', skill:'Fractions', level:'6e', q:'1/2 + 1/3 = ?', choices:['2/5','1/6','5/6','2/6'], answer:2, explanation:'5/6.' }
 ];
 const EXERCISES_EVAL = [
-  { id:'e1', skill:'Pythagore', level:'3e', q:'Côtés 5, 12, 13. Rectangle ?',
-    choices:['Oui','Non','Impossible à dire'], answer:0, explanation:'5²+12² = 169 = 13² → oui.' },
-  { id:'e2', skill:'Dérivée', level:'1ère', q:'f(x) = 3x² + 2x − 1. f\'(x) = ?',
-    choices:['6x+2','3x+2','6x-1','3x²'], answer:0, explanation:'(3x²)\'=6x, (2x)\'=2, (−1)\'=0 → 6x+2.' }
+  { id:'e1', skill:'Pythagore', level:'3e', q:'Côtés 5, 12, 13 → rectangle ?', choices:['Oui','Non','Impossible'], answer:0, explanation:'5²+12²=13².' },
+  { id:'e2', skill:'Dérivée', level:'1ère', q:'f(x)=3x²+2x−1 → f\'(x) ?', choices:['6x+2','3x+2','6x-1','3x²'], answer:0, explanation:'6x+2.' }
 ];
 
 function renderExercises(){
   const tabs = $('exTabs');
   if(tabs) $$('#exTabs button').forEach(b => b.classList.toggle('active', b.dataset.extab === currentExTab));
-  const container = $('exContent');
+  const container = $('exContent'); if(!container) return;
   const list = currentExTab === 'practice' ? EXERCISES_PRACTICE : EXERCISES_EVAL;
   const scored = currentExTab === 'evaluation';
   container.innerHTML = list.map(ex => {
-    const userResult = (user.results || []).find(r => r.exId === ex.id);
-    const answered = !!userResult;
+    const ur = (user && user.results || []).find(r => r.exId === ex.id);
+    const answered = !!ur;
     return `
-      <div class="ex-card" data-ex="${ex.id}" style="background:var(--surface);border-radius:var(--r-lg);padding:16px;border:1px solid var(--bord);margin-bottom:12px">
+      <div class="card" style="margin-bottom:12px">
         <div class="badge badge-blue">${esc(ex.skill)}</div>
         <div class="badge">${esc(ex.level)}</div>
         ${scored ? '<div class="badge badge-yellow">Évaluation</div>' : '<div class="badge">Entraînement</div>'}
-        <p style="font-weight:700;margin-bottom:8px">${esc(ex.q)}</p>
-        <div style="display:flex;flex-direction:column;gap:6px;margin:8px 0">
-          ${ex.choices.map((c, i) => `<label style="display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--bord);border-radius:var(--r-md);cursor:pointer;font-size:.88rem"><input type="radio" name="ex_${ex.id}" value="${i}" ${answered ? 'disabled' : ''}> ${esc(c)}</label>`).join('')}
+        <p style="font-weight:700;margin:8px 0">${esc(ex.q)}</p>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          ${ex.choices.map((c, i) => `<label style="display:flex;gap:8px;padding:8px;border:1px solid var(--bord);border-radius:var(--r-md);cursor:pointer"><input type="radio" name="ex_${ex.id}" value="${i}" ${answered ? 'disabled' : ''}> ${esc(c)}</label>`).join('')}
         </div>
         ${answered
-          ? `<div style="margin-top:8px;font-size:.85rem;padding:8px;border-radius:var(--r-md);background:${userResult.correct ? 'rgba(30,132,73,.1)' : 'rgba(192,57,43,.1)'};color:${userResult.correct ? 'var(--success)' : 'var(--danger)'}">
-              ${userResult.correct ? '✅ Correct !' : '❌ Incorrect.'} ${esc(ex.explanation)}</div>`
-          : `<button class="btn btn-primary btn-sm" data-submit="${ex.id}" data-scored="${scored}">Valider</button>`}
+          ? `<div class="notice ${ur.correct ? 'notice-success' : 'notice-error'}" style="margin-top:8px">${ur.correct ? '✅ Correct !' : '❌ Incorrect.'} ${esc(ex.explanation)}</div>`
+          : `<button class="btn btn-primary btn-sm" style="margin-top:8px" data-submit="${ex.id}" data-scored="${scored}">Valider</button>`}
       </div>`;
   }).join('');
   $$('[data-submit]').forEach(b => b.addEventListener('click', () => {
+    if(!user){ toast('Connectez-vous.', 'error'); return; }
     const exId = b.dataset.submit;
     const ex = list.find(x => x.id === exId);
-    const selected = document.querySelector(`input[name="ex_${exId}"]:checked`);
-    if(!selected){ toast('Choisissez une réponse.', 'warning'); return; }
-    const correct = parseInt(selected.value) === ex.answer;
-    const result = { exId, correct, at: nowISO(), scored: b.dataset.scored === 'true' };
-    user.results = user.results || []; user.results.push(result);
+    const sel = document.querySelector(`input[name="ex_${exId}"]:checked`);
+    if(!sel){ toast('Choisissez une réponse.', 'warning'); return; }
+    const correct = parseInt(sel.value) === ex.answer;
+    user.results = user.results || [];
+    user.results.push({ exId, correct, at: nowISO(), scored: b.dataset.scored === 'true' });
     if(correct) user.xp = (user.xp || 0) + (b.dataset.scored === 'true' ? 20 : 10);
     if(correct){
       user.skills = user.skills || [];
-      const existing = user.skills.find(s => s.name === ex.skill);
-      if(existing) existing.acquired = true;
-      else user.skills.push({ name: ex.skill, acquired: true });
+      const exSk = user.skills.find(s => s.name === ex.skill);
+      if(exSk) exSk.acquired = true; else user.skills.push({ name: ex.skill, acquired: true });
     }
-    /* Sauvegarde Firestore */
     saveUserToFirestore();
     renderExercises();
     toast(correct ? '✅ Correct !' : '❌ Incorrect.', correct ? 'success' : 'error');
   }));
 }
-
 async function saveUserToFirestore(){
   if(!user || !user.uid) return;
   try {
     const fb = await waitForFB();
     if(!fb || !fbReady) return;
     await fb.updateDoc(fb.doc(fb.db, 'users', user.uid), {
-      xp: user.xp || 0,
-      skills: user.skills || [],
-      results: user.results || [],
-      history: user.history || []
+      xp: user.xp || 0, skills: user.skills || [], results: user.results || []
     });
-  } catch (e) {
-    console.warn('[JDSEM] Sauvegarde Firestore échouée :', e);
-  }
+  } catch (e) { console.warn(e); }
 }
 
-/* ============================================================
-   ESPACE FONDATEUR — OUVERTURE / FERMETURE
-   ============================================================ */
-window.ouvrirFond = function(){
+/* ========== FONDATEUR (débloqué + auto-création admins) ========== */
+window.ouvrirFond = async function(){
   const fond = $('fond');
   if(!fond) return;
   fond.classList.add('open');
@@ -2131,7 +1735,7 @@ window.ouvrirFond = function(){
     if(msg){
       msg.style.display = 'block';
       msg.className = 'notice notice-error';
-      msg.textContent = 'Vous devez être connecté avec le compte fondateur pour accéder à cet espace.';
+      msg.textContent = 'Vous devez être connecté avec le compte fondateur.';
     }
     $('fondLogin').style.display = 'block';
     $('fondPanel').style.display = 'none';
@@ -2156,8 +1760,26 @@ window.ouvrirFond = function(){
     return;
   }
 
-  const msg = $('fondMsg');
-  if(msg) msg.style.display = 'none';
+  /* === AUTO-CRÉATION DU DOCUMENT admins/{uid} === */
+  try {
+    const fb = await waitForFB();
+    if(fb && fbReady){
+      const admDoc = await fb.getDoc(fb.doc(fb.db, 'admins', firebaseUser.uid));
+      if(!admDoc.exists()){
+        await fb.setDoc(fb.doc(fb.db, 'admins', firebaseUser.uid), {
+          uid: firebaseUser.uid,
+          email: firebaseUser.email,
+          role: 'founder',
+          createdAt: fb.serverTimestamp()
+        });
+        console.log('[JDSEM] Document admins/' + firebaseUser.uid + ' créé automatiquement.');
+      }
+    }
+  } catch (e) {
+    console.warn('[JDSEM] Impossible de créer admins :', e);
+  }
+
+  const msg = $('fondMsg'); if(msg) msg.style.display = 'none';
 
   if(unlocked){
     $('fondLogin').style.display = 'none';
@@ -2173,94 +1795,70 @@ window.ouvrirFond = function(){
   $('blocC').style.display = ex ? 'none' : 'block';
   $('blocE').style.display = ex ? 'block' : 'none';
   $('blocR').style.display = 'none';
-  if(ex) $('msgF').textContent = 'Code Fondateur configuré. Entre ton code pour accéder.';
+  if(ex) $('msgF').textContent = 'Code Fondateur configuré. Entre ton code.';
 };
 
 window.fermerFond = function(){
   $('fond').classList.remove('open');
   unlocked = false;
-  const codeEl = $('fondCode');
-  if(codeEl) codeEl.value = '';
+  const c = $('fondCode'); if(c) c.value = '';
 };
 
-/* Verrouillage tentatives code fondateur */
 function verrou(){ return DB.get('fondLock', { n: 0, until: 0 }); }
 function setVerrou(v){ DB.set('fondLock', v); }
 
-/* Créer le code fondateur */
 async function handleCreerCode(){
   const c1 = $('fondNewCode').value;
   const c2 = $('fondNewCode2').value;
-  if(c1.length < 6){ toast('Le code doit faire au moins 6 caractères.', 'error'); return; }
-  if(c1 !== c2){ toast('Les codes ne correspondent pas.', 'error'); return; }
-  if(DB.get('fondCode')){ toast('Un code existe déjà. Utilise la réinitialisation.', 'error'); return; }
-
+  if(c1.length < 6){ toast('6 caractères minimum.', 'error'); return; }
+  if(c1 !== c2){ toast('Codes différents.', 'error'); return; }
+  if(DB.get('fondCode')){ toast('Code déjà existant.', 'error'); return; }
   const hash = await hashF(c1);
   DB.set('fondCode', hash);
-
-  /* Sauvegarde Firestore */
   try {
     const fb = await waitForFB();
     if(fb && fbReady && firebaseUser){
       await fb.setDoc(fb.doc(fb.db, 'admins', firebaseUser.uid), {
-        uid: firebaseUser.uid,
-        email: firebaseUser.email,
-        founderCodeHash: hash,
-        updatedAt: fb.serverTimestamp(),
-        role: 'founder'
+        uid: firebaseUser.uid, email: firebaseUser.email,
+        role: 'founder', founderCodeHash: hash,
+        updatedAt: fb.serverTimestamp()
       }, { merge: true });
     }
-  } catch (e) {
-    console.warn('[Fond] Erreur sauvegarde Firestore :', e);
-  }
-
-  toast('Code fondateur créé ! ✅', 'success');
+  } catch (e) { console.warn(e); }
+  toast('Code créé ! ✅', 'success');
   unlocked = true;
   $('fondLogin').style.display = 'none';
   $('fondPanel').style.display = 'block';
   renderFondTab('quotidien');
 }
 
-/* Entrer avec le code fondateur */
 async function handleEntrerFond(){
   const now = Date.now();
   const v = verrou();
   if(v.until > now){
     const s = Math.ceil((v.until - now) / 1000);
-    toast(`Bloqué. Réessayez dans ${s}s.`, 'error');
-    return;
+    toast(`Bloqué ${s}s.`, 'error'); return;
   }
   const code = $('fondCode').value;
   const stored = DB.get('fondCode');
-  if(!stored){
-    toast('Aucun code configuré.', 'error');
-    return;
-  }
-  const codeHash = await hashF(code);
-  if(codeHash === stored){
-    unlocked = true;
-    setVerrou({ n: 0, until: 0 });
+  if(!stored){ toast('Aucun code. Créez-en un.', 'error'); return; }
+  const hash = await hashF(code);
+  if(hash === stored){
+    unlocked = true; setVerrou({ n: 0, until: 0 });
     $('fondLogin').style.display = 'none';
     $('fondPanel').style.display = 'block';
     renderFondTab('quotidien');
-    toast('Bienvenue dans l\'espace fondateur ✅', 'success');
+    toast('Bienvenue ✅', 'success');
   } else {
     const nv = { n: v.n + 1, until: 0 };
-    if(nv.n >= 5){
-      nv.until = Date.now() + 5 * 60 * 1000;
-      nv.n = 0;
-      toast('5 échecs. Bloqué 5 minutes.', 'error');
-    } else {
-      toast('Code incorrect (' + nv.n + '/5).', 'error');
-    }
+    if(nv.n >= 5){ nv.until = Date.now() + 5*60*1000; nv.n = 0; toast('Bloqué 5 min.', 'error'); }
+    else toast('Code incorrect (' + nv.n + '/5).', 'error');
     setVerrou(nv);
   }
 }
 
-/* Onglets fondateur */
 function renderFondTab(tab){
-  const body = $('fondTabContent');
-  if(!body) return;
+  const body = $('fondTabContent'); if(!body) return;
   $$('#fondTabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   try {
     if(tab === 'quotidien') renderQuotidien(body);
@@ -2268,86 +1866,48 @@ function renderFondTab(tab){
     else if(tab === 'avance') renderAvance(body);
     else if(tab === 'aide') renderAide(body);
   } catch(e){
-    console.error('[Fond] Erreur onglet :', e);
-    body.innerHTML = '<div class="notice notice-error"><strong>Erreur :</strong> ' + esc(e.message) + '</div>';
+    body.innerHTML = '<div class="notice notice-error">Erreur : ' + esc(e.message) + '</div>';
   }
 }
-
 function renderQuotidien(body){
-  const members = DB.get('inscrits', []);
-  body.innerHTML = `
-    <div class="card" style="margin-bottom:12px">
-      <h3>📊 Tableau de bord</h3>
-      <div class="dash-grid">
-        <div class="dash-stat"><span class="label">Membres (cache)</span><span class="value">${members.length}</span></div>
-      </div>
-    </div>
-    <div class="card">
-      <h3>💡 Info</h3>
-      <p style="font-size:.85rem">Utilisez les onglets ci-dessus pour administrer la plateforme.</p>
-    </div>
-  `;
+  body.innerHTML = `<div class="card"><h3>📊 Tableau de bord</h3>
+    <p style="font-size:.85rem">Utilisez les onglets ci-dessus pour administrer la plateforme.</p>
+  </div>`;
 }
-
 function renderReglages(body){
-  body.innerHTML = `
-    <div class="card"><h3>Paramètres</h3>
-      <div class="field"><label>Nom de la plateforme</label><input value="JD SEM MATHS IA" disabled></div>
-      <div class="field"><label>Gmail du fondateur</label><input value="${esc(CONFIG.FOUNDER_EMAIL)}" disabled></div>
-      <p style="font-size:.85rem;color:var(--gris)">Version ${esc(CONFIG.APP_VERSION)}</p>
-    </div>
-  `;
+  body.innerHTML = `<div class="card"><h3>Paramètres</h3>
+    <div class="field"><label>Gmail fondateur</label><input value="${esc(CONFIG.FOUNDER_EMAIL)}" disabled></div>
+    <div class="field"><label>Version</label><input value="${esc(CONFIG.APP_VERSION)}" disabled></div>
+  </div>`;
 }
-
 function renderAvance(body){
-  body.innerHTML = `
-    <div class="card"><h3>Avancé</h3>
-      <p style="font-size:.85rem;color:var(--gris)">Fonctionnalités avancées disponibles après configuration du Worker.</p>
-    </div>
-  `;
+  body.innerHTML = `<div class="card"><h3>Avancé</h3>
+    <p style="font-size:.85rem;color:var(--gris)">Fonctionnalités avancées après configuration du Worker.</p>
+  </div>`;
 }
-
 function renderAide(body){
-  body.innerHTML = `<div class="card"><h3>📖 Documentation fondateur</h3>
-    <details open><summary><strong>Comment ça marche ?</strong></summary>
-      <p style="font-size:.85rem">Cet espace est réservé au fondateur (<code>${esc(CONFIG.FOUNDER_EMAIL)}</code>).</p>
-      <p style="font-size:.85rem">1. Connectez-vous avec ce compte.<br>
-      2. Double-cliquez sur le logo (ou appui long sur mobile).<br>
-      3. Créez votre code secret (6 car. min.) ou entrez-le.<br>
-      4. Si vous oubliez votre code, cliquez sur « Code oublié ? Recevoir un e-mail ».</p>
-    </details>
-    <details><summary><strong>Support technique</strong></summary>
-      <p style="font-size:.85rem">📞 <a href="tel:+2290128230633">+229 01 28 23 06 33</a><br>
-      ✉️ <a href="mailto:jeandedieuhounwanou229@gmail.com">jeandedieuhounwanou229@gmail.com</a></p></details>
+  body.innerHTML = `<div class="card"><h3>📖 Documentation</h3>
+    <p style="font-size:.85rem">Espace réservé à <code>${esc(CONFIG.FOUNDER_EMAIL)}</code>.</p>
+    <p style="font-size:.85rem">📞 <a href="tel:+2290128230633">+229 01 28 23 06 33</a><br>
+    ✉️ <a href="mailto:jeandedieuhounwanou229@gmail.com">jeandedieuhounwanou229@gmail.com</a></p>
   </div>`;
 }
 
-/* ============================================================
-   CARTE DE MEMBRE (raccourci — version complète conservée)
-   ============================================================ */
+/* ========== CARTE DE MEMBRE ========== */
 let jdCurrentCardCanvas = null;
 function jdPrepareCardCanvas(canvas){
   if (!(canvas instanceof HTMLCanvasElement)) throw new Error("Canvas introuvable.");
-  canvas.width = JD_CARD_WIDTH;
-  canvas.height = JD_CARD_HEIGHT;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Impossible d'initialiser le Canvas.");
+  canvas.width = JD_CARD_WIDTH; canvas.height = JD_CARD_HEIGHT;
+  const ctx = canvas.getContext("2d"); if (!ctx) throw new Error("Canvas 2D indisponible.");
   ctx.clearRect(0, 0, JD_CARD_WIDTH, JD_CARD_HEIGHT);
   return ctx;
 }
 function jdRoundRect(ctx, x, y, w, h, r){
   if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.lineTo(x + w - r, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-  ctx.lineTo(x + w, y + h - r);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  ctx.lineTo(x + r, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
+  ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
 }
 function jdDrawBeninFlag(ctx, x, y, w, h){
   ctx.fillStyle = '#008751'; ctx.fillRect(x, y, w * 0.4, h);
@@ -2363,10 +1923,7 @@ function jdFormatCardDate(v){
 function jdGenerateVerificationToken(member){
   const key = 'cardToken:' + (member.cardNumber || member.id);
   let token = DB.get(key, null);
-  if(!token){
-    token = 'tok_' + Date.now().toString(36);
-    DB.set(key, token);
-  }
+  if(!token){ token = 'tok_' + Date.now().toString(36); DB.set(key, token); }
   return token;
 }
 function jdBuildVerificationUrl(member){
@@ -2399,8 +1956,7 @@ async function jdRenderMemberCard(member, verificationUrl){
   try {
     const logoImage = await loadImg(JD_LOGO_SRC);
     ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 12;
-    ctx.drawImage(logoImage, 56, 38, 200, 198);
-    ctx.restore();
+    ctx.drawImage(logoImage, 56, 38, 200, 198); ctx.restore();
   } catch(e){
     ctx.fillStyle = '#F5C542'; ctx.beginPath(); ctx.arc(156, 137, 99, 0, Math.PI*2); ctx.fill();
     ctx.fillStyle = '#073D2B'; ctx.font = 'bold 110px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -2512,10 +2068,7 @@ async function jdRenderCardArtwork(u, target){
       tctx.clearRect(0, 0, JD_CARD_WIDTH, JD_CARD_HEIGHT);
       tctx.drawImage(canvas, 0, 0);
       jdCurrentCardCanvas = target;
-    } else {
-      target.innerHTML = ''; target.appendChild(canvas);
-      jdCurrentCardCanvas = canvas;
-    }
+    } else { target.innerHTML = ''; target.appendChild(canvas); jdCurrentCardCanvas = canvas; }
   }
   return canvas;
 }
@@ -2564,27 +2117,14 @@ async function renderCarte(){
     await jdRenderCardArtwork(user, target);
     const st = jdCardStatus(user);
     const statusEl = $('jd-card-status');
-    if(statusEl){
-      statusEl.textContent = st.ok ? `Carte valide jusqu'au ${fmtDate(st.exp)}.` : `Carte expirée. Renouvelable.`;
-    }
+    if(statusEl) statusEl.textContent = st.ok ? `Carte valide jusqu'au ${fmtDate(st.exp)}.` : `Carte expirée. Renouvelable.`;
   } catch(e){
     const statusEl = $('jd-card-status');
     if(statusEl) statusEl.textContent = 'Erreur : ' + (e.message || e);
   }
 }
 
-/* ============================================================
-   CHAT (démo)
-   ============================================================ */
-function appendMsg(role, html){
-  const h = $('chatMessages'); if(!h) return;
-  const d = document.createElement('div');
-  d.className = 'msg ' + role; d.innerHTML = html;
-  const m = document.createElement('span'); m.className = 'meta';
-  m.textContent = (role === 'user' ? 'Vous' : 'Assistant') + ' • ' + new Date().toLocaleTimeString('fr-FR');
-  d.appendChild(m);
-  h.appendChild(d); h.scrollTop = h.scrollHeight;
-}
+/* ========== AUTRES VUES ========== */
 function renderChat(){
   const h = $('chatMessages'); if(!h) return;
   if(!h.dataset.init){
@@ -2592,84 +2132,138 @@ function renderChat(){
     h.dataset.init = '1';
   }
 }
+function appendMsg(role, text){
+  const h = $('chatMessages'); if(!h) return;
+  const d = document.createElement('div');
+  d.className = 'msg ' + role; d.innerHTML = text;
+  const m = document.createElement('span'); m.className = 'meta';
+  m.textContent = (role === 'user' ? 'Vous' : 'Assistant') + ' • ' + new Date().toLocaleTimeString('fr-FR');
+  d.appendChild(m);
+  h.appendChild(d); h.scrollTop = h.scrollHeight;
+}
 function sendChat(){
   const ta = $('chatInput'); const t = ta.value.trim(); if(!t) return;
   appendMsg('user', esc(t)); ta.value = '';
   setTimeout(() => appendMsg('assistant', esc('Bonne question ! En mode démo, réponses limitées.')), 350);
 }
-
-/* Autres vues (raccourcies) */
 function renderConcepts(){
+  const el = $('conceptsList'); if(!el) return;
   const list = [
     { title:'Pythagore', desc:'c² = a² + b² dans un triangle rectangle.' },
-    { title:'Thalès', desc:'Rapports égaux dans une configuration de triangles emboîtés.' }
+    { title:'Thalès', desc:'Rapports égaux dans une configuration de triangles emboîtés.' },
+    { title:'Dérivée', desc:'Taux de variation, tangente.' }
   ];
-  const el = $('conceptsList');
-  if(el) el.innerHTML = list.map(c => `<div class="feature" style="background:var(--surface);border-radius:var(--r-lg);padding:16px;border:1px solid var(--bord)"><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p></div>`).join('');
+  el.innerHTML = list.map(c => `<div class="card" style="margin-bottom:8px"><h3 style="margin:0 0 4px">${esc(c.title)}</h3><p style="margin:0;font-size:.85rem">${esc(c.desc)}</p></div>`).join('');
 }
-function renderEpreuves(){ $('epreuvesCount').textContent = '0'; $('epreuvesList').innerHTML = '<p style="color:var(--gris);font-size:.85rem">Aucun document publié.</p>'; }
-function renderRubriques(){ $('rubCount').textContent = '0'; $('rubList').innerHTML = '<p style="color:var(--gris);font-size:.85rem">Aucune rubrique publiée.</p>'; }
-function renderDocuments(){ $('docList').innerHTML = '<p style="color:var(--gris);font-size:.85rem">Aucun document.</p>'; }
-function renderHist(){ $('histList').innerHTML = '<p style="color:var(--gris);font-size:.85rem">Aucune activité.</p>'; }
+function renderEpreuves(){
+  const c = $('epreuvesCount'); if(c) c.textContent = '0';
+  const l = $('epreuvesList'); if(l) l.innerHTML = '<p style="color:var(--gris);font-size:.85rem">Aucun document publié.</p>';
+}
+function renderRubriques(){
+  const c = $('rubCount'); if(c) c.textContent = '0';
+  const l = $('rubList'); if(l) l.innerHTML = '<p style="color:var(--gris);font-size:.85rem">Aucune rubrique publiée.</p>';
+}
+function renderDocuments(){
+  const l = $('docList'); if(l) l.innerHTML = '<p style="color:var(--gris);font-size:.85rem">Aucun document.</p>';
+}
+function renderHist(){
+  const l = $('histList'); if(l) l.innerHTML = '<p style="color:var(--gris);font-size:.85rem">Aucune activité.</p>';
+}
 function renderDirectory(){
-  $('dirList').innerHTML = '<p style="color:var(--gris);font-size:.85rem">Aucun membre public.</p>';
+  const l = $('dirList'); if(l) l.innerHTML = '<p style="color:var(--gris);font-size:.85rem">Aucun membre public.</p>';
 }
-function renderVerify(){ $('verifyHost').innerHTML = '<p>Spécifiez un token dans l\'URL.</p>'; }
-function drawGraph(){}
-function renderAbout(){
-  const el = $('appVersion');
-  if(el) el.textContent = CONFIG.APP_VERSION;
+function drawGraph(){
+  const cv = $('graphCanvas'); if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = '#e6e6e6'; ctx.lineWidth = 1;
+  for(let i = 0; i <= 20; i++){
+    const px = i * W / 20;
+    ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
+    const py = i * H / 20;
+    ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(W, py); ctx.stroke();
+  }
+  ctx.strokeStyle = '#333'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, H/2); ctx.lineTo(W, H/2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(W/2, 0); ctx.lineTo(W/2, H); ctx.stroke();
 }
 
-/* ============================================================
-   ÉVÉNEMENTS
-   ============================================================ */
+/* ========== CALCULATEUR ========== */
+let calcExpr = '', calcHistory = [];
+function renderCalc(){
+  const e = $('calcExpr'); if(e) e.textContent = calcExpr || '\u00A0';
+  const r = $('calcResult'); if(r && !calcExpr) r.textContent = '0';
+  const h = $('calcHistory'); if(h) h.innerHTML = calcHistory.slice(-10).reverse().map(x => `<div>${esc(x)}</div>`).join('');
+}
+function calcKey(k){
+  if(k === 'C'){ calcExpr = ''; const r = $('calcResult'); if(r) r.textContent = '0'; renderCalc(); return; }
+  if(k === '='){
+    try {
+      const expr = calcExpr.replace(/sqrt\(/g, 'Math.sqrt(');
+      if(!/^[0-9+\-*/(). Mathsqrt]+$/.test(expr)) throw new Error('Caractères non autorisés');
+      const r = Function('"use strict"; return (' + expr + ')')();
+      const res = $('calcResult'); if(res) res.textContent = isNaN(r) ? 'Erreur' : (isFinite(r) ? r : (r>0?'+∞':'−∞'));
+      calcHistory.push(calcExpr + ' = ' + r);
+      calcExpr = String(r); renderCalc();
+    } catch { const res = $('calcResult'); if(res) res.textContent = 'Erreur'; }
+    return;
+  }
+  calcExpr += k; renderCalc();
+}
+
+/* ========== INIT FIREBASE ========== */
+async function initFirebase(){
+  const fb = await waitForFB();
+  if(!fb){ console.warn('[JDSEM] Firebase non disponible'); return; }
+  FB = fb; fbReady = true;
+  fb.onAuthStateChanged(fb.auth, async (fu) => {
+    firebaseUser = fu;
+    if(fu){
+      if(!fu.emailVerified){ try { await fb.signOut(fb.auth); } catch {} return; }
+      if(user && user.uid === fu.uid) return;
+      try {
+        const userDoc = await fb.getDoc(fb.doc(fb.db, 'users', fu.uid));
+        if(userDoc.exists()){
+          const profile = userDoc.data();
+          profile.uid = fu.uid;
+          profile.emailVerified = true;
+          user = profile;
+          updateDrawer(); updateHeader();
+        }
+      } catch (e) { console.warn('[JDSEM] Erreur chargement profil :', e); }
+    } else {
+      /* Ne pas effacer user si la session est en cours */
+    }
+  });
+}
+
+/* ========== INIT GÉNÉRALE ========== */
 async function init(){
   try {
-    const vlog = DB.get('versionLog', []);
-    if(!vlog.some(v => v.version === CONFIG.APP_VERSION)){
-      vlog.push({ version: CONFIG.APP_VERSION, at: nowISO(), note: 'Systèmes e-mail finalisés' });
-      DB.set('versionLog', vlog);
-    }
-
-    const fy = $('footerYear');
-    if(fy) fy.textContent = new Date().getFullYear();
-
     await initFirebase();
-
-    /* Restaurer la session */
+    /* Restaurer session Firebase si déjà connecté */
     try {
       const fb = await waitForFB();
-      if(fb){
-        const fu = fb.auth.currentUser;
-        if(fu && fu.emailVerified){
-          firebaseUser = fu;
-          const userDoc = await fb.getDoc(fb.doc(fb.db, 'users', fu.uid));
-          if(userDoc.exists()){
-            user = userDoc.data();
-            user.uid = fu.uid;
-            user.emailVerified = true;
-          }
+      if(fb && fb.auth.currentUser && fb.auth.currentUser.emailVerified){
+        firebaseUser = fb.auth.currentUser;
+        const userDoc = await fb.getDoc(fb.doc(fb.db, 'users', firebaseUser.uid));
+        if(userDoc.exists()){
+          user = userDoc.data(); user.uid = firebaseUser.uid; user.emailVerified = true;
         }
       }
-    } catch (e) {
-      console.warn('[JDSEM] Restauration session :', e);
-    }
-
+    } catch (e) { console.warn(e); }
     updateDrawer(); updateHeader();
     render();
 
-    /* === ÉVÉNEMENTS === */
+    /* Événements */
     window.addEventListener('online', () => { online = true; updateHeader(); });
     window.addEventListener('offline', () => { online = false; updateHeader(); });
-
     $('btnMenu')?.addEventListener('click', openDrawer);
     $('drawerBackdrop')?.addEventListener('click', closeDrawer);
     $('closeMenuBtn')?.addEventListener('click', closeDrawer);
     $('openMemberCard')?.addEventListener('click', () => window.mcOpen());
     $('btnLogout')?.addEventListener('click', logout);
-
-    /* Double-clic / appui long fondateur */
     const lg = $('logo');
     if(lg){
       let tm = null;
@@ -2677,33 +2271,36 @@ async function init(){
       lg.addEventListener('touchstart', () => { tm = setTimeout(window.ouvrirFond, 650); }, { passive: true });
       ['touchend','touchmove'].forEach(n => lg.addEventListener(n, () => { if(tm) clearTimeout(tm); }, { passive: true }));
     }
-
-    /* Formulaires */
     $('formLogin')?.addEventListener('submit', login);
     $('formRegister')?.addEventListener('submit', signup);
     $('formForgot')?.addEventListener('submit', reset);
     $('resendVerifyBtn')?.addEventListener('click', () => resendBtn(false));
     $('resendVerifyBtn2')?.addEventListener('click', () => resendBtn(false));
-
-    /* Password toggles */
     document.addEventListener('click', e => {
       const b = e.target.closest('.pwd-toggle'); if(!b) return;
       const input = $(b.dataset.toggle); if(!input) return;
       input.type = input.type === 'password' ? 'text' : 'password';
       b.textContent = input.type === 'password' ? '👁️' : '🙈';
     });
-
-    /* Password strength */
-    const regPwd = $('regPwd');
-    if(regPwd) regPwd.addEventListener('input', () => {
-      const s = pwdScore(regPwd.value);
-      const bar = $('pwdStrength');
+    const rp = $('regPwd');
+    if(rp) rp.addEventListener('input', () => {
+      const s = pwdScore(rp.value);
+      const bar = $('pwdStrength'); if(!bar) return;
       const colors = ['#c0392b','#e67e22','#f39c12','#f1c40f','#2ecc71','#1e8449'];
       bar.style.width = (s/6*100) + '%';
       bar.style.background = colors[Math.min(s,5)];
     });
-
-    /* Fondateur — événements critiques */
+    $('chatSend')?.addEventListener('click', sendChat);
+    $('chatInput')?.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendChat(); } });
+    $$('#suggestions button').forEach(b => b.addEventListener('click', () => { $('chatInput').value = b.dataset.sug; sendChat(); }));
+    $('calcKeys')?.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if(b) calcKey(b.dataset.k); });
+    renderCalc();
+    $('btnGraphDraw')?.addEventListener('click', drawGraph);
+    $('btnGraphZoomIn')?.addEventListener('click', () => {});
+    $('btnGraphZoomOut')?.addEventListener('click', () => {});
+    $('btnGraphReset')?.addEventListener('click', drawGraph);
+    document.addEventListener('click', e => { const b = e.target.closest('#exTabs button'); if(!b) return; currentExTab = b.dataset.extab; renderExercises(); });
+    /* Fondateur */
     $('fermerFondBtn')?.addEventListener('click', window.fermerFond);
     $('btnCreerCode')?.addEventListener('click', handleCreerCode);
     $('btnEntrerFond')?.addEventListener('click', handleEntrerFond);
@@ -2711,13 +2308,11 @@ async function init(){
     $('btnMailSend')?.addEventListener('click', jdMailSend);
     $('btnMailReset')?.addEventListener('click', jdMailReset);
     $('btnMailCancel')?.addEventListener('click', jdMailResetToggle);
-
     document.addEventListener('click', e => {
       const b = e.target.closest('#fondTabs button'); if(!b) return;
       renderFondTab(b.dataset.tab);
     });
-
-    /* Associer les fonctions historiques */
+    /* Exports historiques */
     window.insc = signup;
     window.conn = login;
     window.jdResetForgottenPassword = reset;
@@ -2726,9 +2321,11 @@ async function init(){
     window.jdMailReset = jdMailReset;
     window.resendVerificationEmail = () => resendBtn(false);
     window.resendBtn = resendBtn;
-
+    window.jdRenderCardArtwork = jdRenderCardArtwork;
+    window.jdCard = function(){ return window.jdDownloadMemberCard('png'); };
+    window.jdPrintCard = window.jdPrintMemberCard;
     console.log('[JDSEM] Initialisation terminée ✅');
-  } catch(e){
+  } catch(e) {
     console.error('[JDSEM] Erreur init :', e);
     toast('Erreur : ' + e.message, 'error');
   }
